@@ -5,9 +5,20 @@
 body{margin:0;background:#0b0c0e;display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:20px;font-family:system-ui,sans-serif}
 .ph{border:11px solid #23262c;border-radius:40px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6);background:#fff}
 .cap{color:#8a9098;font-size:12px;text-align:center;margin-top:8px}
-iframe{border:0;display:block}
+iframe{border:0;display:block;background:#08090B}
 </style></head>
 <body>
-<div><div class="ph"><iframe src="index.html?v=9" width="390" height="844" title="index.html 390px"></iframe></div><div class="cap">iPhone 390 x 844</div></div>
-<div><div class="ph"><iframe src="index.html?v=9" width="360" height="740" title="index.html 360px"></iframe></div><div class="cap">Android 360 x 740</div></div>
+<div><div class="ph"><iframe id="f1" data-w="390" data-h="844" title="index.html 390px"></iframe></div><div class="cap">iPhone 390 x 844</div></div>
+<div><div class="ph"><iframe id="f2" data-w="360" data-h="740" title="index.html 360px"></iframe></div><div class="cap">Android 360 x 740</div></div>
+<script>
+(function(){
+  var t = Date.now();
+  ["f1","f2"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.width = el.dataset.w;
+    el.height = el.dataset.h;
+    el.src = "index.html?t=" + t;
+  });
+})();
+</script>
 </body></html>
