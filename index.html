@@ -260,7 +260,7 @@
 
   .done{display:none;text-align:center;padding:6px 0 0}
   .done.show{display:block}
-  .form-card.done .form-body{display:none}
+  .form-card.is-done .form-body{display:none}
   .done .badge{width:54px;height:54px;border-radius:50%;background:var(--accent-soft);border:1px solid rgba(201,250,80,.4);display:grid;place-items:center;margin:4px auto 12px}
   .done .badge svg{width:24px;height:24px;stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .done h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em}
@@ -908,7 +908,7 @@
     topbar.classList.toggle("solid", y > 24);
     var pastHero  = y > (hero ? hero.offsetHeight - 140 : 400);
     var atForm    = $("#apply") && $("#apply").getBoundingClientRect().top < window.innerHeight * .72;
-    var done      = $("#formCard").classList.contains("done");
+    var done      = $("#formCard").classList.contains("is-done");
     sticky.classList.toggle("show", pastHero && !atForm && !done);
   }
   window.addEventListener("scroll", onScroll, { passive:true });
@@ -1030,7 +1030,7 @@
       "<div><b>연락처</b> " + $("#fPhone").value.trim() + "</div>" +
       (id ? "<div><b>접수번호</b> " + id + "</div>" : "");
     $("#done").classList.add("show");
-    $("#formCard").classList.add("done");
+    $("#formCard").classList.add("is-done");
     $("#stickyCta").classList.remove("show");
     var y = $("#formCard").getBoundingClientRect().top + window.pageYOffset - 80;
     window.scrollTo({ top:y, behavior:"smooth" });
