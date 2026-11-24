@@ -66,7 +66,12 @@
   .hero .wrap{position:relative;z-index:1}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:999px;font-size:11.5px;color:var(--text-2);font-weight:600}
   .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(201,250,80,.16)}
-  h1{font-size:clamp(27px,7.1vw,44px);line-height:1.26;letter-spacing:-.038em;font-weight:800;margin:18px 0 0}
+  /* big specialty badge */
+  .kick{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .kick b{display:inline-block;font-size:clamp(19px,5.4vw,24px);font-weight:900;letter-spacing:-.05em;line-height:1.12;padding:8px 14px;border-radius:10px;white-space:nowrap}
+  .kick b.solid{background:var(--accent);color:var(--accent-ink);box-shadow:0 14px 30px -16px rgba(201,250,80,.85)}
+  .kick b.line{color:var(--accent);border:2px solid rgba(201,250,80,.55);background:rgba(201,250,80,.1)}
+  h1{font-size:clamp(27px,7.1vw,44px);line-height:1.26;letter-spacing:-.038em;font-weight:800;margin:16px 0 0}
   h1 .hl{color:var(--accent)}
   h1 .q{color:var(--muted);font-weight:700}
   .hero p.lead{margin:15px 0 0;color:var(--text-2);font-size:15px;line-height:1.72}
@@ -240,18 +245,22 @@
   .g-hint{display:flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
 
   /* ---------- craftsmen ---------- */
-  .team{display:grid;gap:12px;margin-top:18px}
-  .craft{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface);position:relative}
-  .craft .ph{position:relative;height:190px}
+  .team-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin:18px 0 0;padding:11px 13px;border:1px solid rgba(201,250,80,.3);border-radius:13px;background:linear-gradient(90deg,rgba(201,250,80,.14),rgba(201,250,80,.02))}
+  .team-line b{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:900;letter-spacing:-.03em;color:var(--accent);white-space:nowrap}
+  .team-line b i{width:6px;height:6px;border-radius:50%;background:var(--accent);font-style:normal;display:block}
+  .team-line span{flex:1 1 150px;min-width:0;font-size:10.5px;line-height:1.5;color:var(--text-2);font-weight:600}
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+  .craft{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);position:relative}
+  .craft .ph{position:relative;height:114px}
   .craft .ph img{width:100%;height:100%;object-fit:cover}
-  .craft .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.05) 40%,rgba(8,9,11,.92))}
-  .craft .badge{position:absolute;top:11px;left:11px;z-index:1;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent-ink);background:var(--accent);padding:4px 8px;border-radius:5px;font-weight:800}
-  .craft .body{padding:0 14px 15px;margin-top:-40px;position:relative;z-index:1}
-  .craft h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em}
-  .craft h3 span{color:var(--accent);font-size:12px;margin-left:5px;font-family:var(--mono);letter-spacing:0}
-  .craft p{margin:6px 0 0;font-size:12px;color:#A9AFB8;line-height:1.62}
-  .craft .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-  .craft .tags span{font-size:10.5px;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:rgba(255,255,255,.03)}
+  .craft .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.02) 30%,rgba(8,9,11,.96))}
+  .craft .badge{position:absolute;top:8px;left:8px;z-index:1;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--accent-ink);background:var(--accent);padding:3px 6px;border-radius:4px;font-weight:800;line-height:1}
+  .craft .body{padding:0 11px 12px;margin-top:-27px;position:relative;z-index:1}
+  .craft h3{margin:0;font-size:14px;font-weight:800;letter-spacing:-.04em;line-height:1.28}
+  .craft .en{display:block;margin-top:2px;font-family:var(--mono);font-size:8px;letter-spacing:.11em;color:var(--accent);font-weight:700}
+  .craft p{margin:5px 0 0;font-size:11px;color:#A9AFB8;line-height:1.55}
+  .craft .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .craft .tags span{font-size:9px;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:2px 6px;background:rgba(255,255,255,.03);line-height:1.4}
 
   .margin-table{margin-top:14px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
   .margin-table .row{display:grid;grid-template-columns:1.1fr 1fr 1fr;font-size:11.5px}
@@ -372,8 +381,10 @@
     footer{padding-bottom:56px}
     .g-item{flex-basis:48%}
     .g-item img{height:240px}
-    .team{grid-template-columns:1fr 1fr}
-    .craft .ph{height:220px}
+    .team{grid-template-columns:repeat(3,1fr)}
+    .craft .ph{height:150px}
+    .craft h3{font-size:15px}
+    .craft p{font-size:11.5px}
     .ind-card .ph{height:96px}
   }
 </style>
@@ -400,12 +411,16 @@
       <img src="assets/hero-blueprint.jpg" alt="" width="1500" height="1000" fetchpriority="high">
     </div>
     <div class="wrap">
-      <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-tagline-short>부분 인테리어 · 소액 공사 전문 직발주 계산기</span></div>
+      <div class="kick" aria-label="부분공사 전문 · 소액공사 전문">
+        <b class="solid">부분공사 전문</b>
+        <b class="line">소액공사 전문</b>
+      </div>
+      <p class="kick-tag"><span class="dot" aria-hidden="true"></span><span data-tagline-short>부분 인테리어 · 소액 공사 전문 직발주 계산기</span></p>
       <h1>같은 20평 상가,<br>왜 누구는 <span class="hl">3,500만 원</span>이고<br>누구는 <span class="hl">7,000만 원</span>일까요<span class="q">?</span></h1>
       <p class="lead"><b>1,500만 원 이하 소액·부분 리모델링</b>도 표준 단가를 그대로 공개합니다.<br>수백 건의 상가 시공에서 뽑아낸 <b>공정별 표준 단가</b>로 <b>거품 35%</b>를 걷어내고, 우리 매장의 적정 견적선을 1분 만에 확인하세요.</p>
 
       <div class="hero-part">
-        <div class="tag"><i aria-hidden="true"></i>부분 인테리어 · 소액 공사 전문</div>
+        <div class="tag"><i aria-hidden="true"></i>직발주 6대 공정 · 부분공사 전담</div>
         <p>남들이 <b>돈 안 된다고 거절하는 부분·소액공사</b>, 저희는 환영합니다. 필요한 공정만 골라 <b>반장님 직발주로 3일 완성</b>합니다.</p>
         <div class="pts"><span>300만 원부터</span><span>1공정 단품 시공</span><span>영업 중 야간·휴일 시공</span></div>
       </div>
@@ -596,28 +611,66 @@
   <section class="block grid-bg" id="team">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-meta"><span class="code">DWG-03</span><span>직발주 장인 팀</span><span class="sep"></span><span>DIRECT</span></div>
-        <h2>도면을 그린 사람이<br>현장에서 직접 시공합니다</h2>
-        <p>목공·전기·설비·도장 반장을 직발주로 붙입니다. 중간 마진과 ‘관리비’가 끼어들 자리가 없습니다.</p>
+        <div class="sec-meta"><span class="code">DWG-03</span><span>직발주 장인 팀</span><span class="sep"></span><span>6 CREW</span></div>
+        <h2>6대 공정, 반장님 6명이<br>현장에서 직접 시공합니다</h2>
+        <p>목공·전기·설비뿐 아니라 <b style="color:var(--text-2)">필름·타일·간판까지 6대 공정 직발주 반장 풀팀</b>. 중간 마진과 ‘관리비’가 끼어들 자리가 없습니다.</p>
       </div>
+
+      <div class="team-line reveal"><b><i aria-hidden="true"></i>6대 공정 · 반장 6명 풀팀</b><span>목공 / 전기·조명 / 설비·배관 / 필름·도배 / 타일·바닥 / 간판·금속</span></div>
 
       <div class="team reveal">
         <article class="craft">
           <div class="ph"><img src="assets/craft-wood.jpg" alt="원목 합판을 실측해 재단하는 목공 반장의 뒷모습" width="1000" height="666" loading="lazy"></div>
-          <span class="badge">목공</span>
+          <span class="badge">01</span>
           <div class="body">
-            <h3>목공 반장<span>CARPENTER</span></h3>
-            <p>가벽·천장·집기장을 도면 실측값으로 재단합니다. 판재 손실과 재시공을 줄이는 것이 곧 견적을 줄이는 일입니다.</p>
-            <div class="tags"><span>경량/시스템 파티션</span><span>천장 그리드</span><span>붙박이 집기</span></div>
+            <h3>목공 반장</h3><span class="en">CARPENTER</span>
+            <p>가벽·천장·집기장을 도면 실측값으로 재단합니다.</p>
+            <div class="tags"><span>경량 파티션</span><span>천장 그리드</span><span>붙박이 집기</span></div>
           </div>
         </article>
         <article class="craft">
           <div class="ph"><img src="assets/craft-electric.jpg" alt="상업공간 천장에 레일 조명과 배선을 시공하는 전기 반장의 뒷모습" width="1000" height="666" loading="lazy"></div>
-          <span class="badge">전기·조명</span>
+          <span class="badge">02</span>
           <div class="body">
-            <h3>전기·조명 반장<span>ELECTRICIAN</span></h3>
-            <p>분전반 용량 산정부터 회로 분리, 레일·다운라이트 배치까지. 개점 후 차단기가 내려가는 일은 여기서 갈립니다.</p>
-            <div class="tags"><span>분전반 증설</span><span>회로 분리</span><span>레일·간접조명</span></div>
+            <h3>전기·조명 반장</h3><span class="en">ELECTRICIAN</span>
+            <p>분전반 용량 산정부터 회로 분리·조명 배치까지.</p>
+            <div class="tags"><span>분전반 증설</span><span>회로 분리</span><span>레일 조명</span></div>
+          </div>
+        </article>
+        <article class="craft">
+          <div class="ph"><img src="assets/craft-plumbing.jpg" alt="상가 수전과 배관을 정밀 시공하는 설비 반장의 뒷모습" width="1000" height="667" loading="lazy"></div>
+          <span class="badge">03</span>
+          <div class="body">
+            <h3>설비·배관 반장</h3><span class="en">PLUMBER</span>
+            <p>급배수·온수 용량·수전 위치를 정밀 시공합니다.</p>
+            <div class="tags"><span>급배수</span><span>온수기·보일러</span><span>수전·트랩</span></div>
+          </div>
+        </article>
+        <article class="craft">
+          <div class="ph"><img src="assets/craft-film.jpg" alt="매장 카운터에 인테리어 필름을 부착하는 반장의 뒷모습" width="1000" height="667" loading="lazy"></div>
+          <span class="badge">04</span>
+          <div class="body">
+            <h3>필름·도배 반장</h3><span class="en">FINISHER</span>
+            <p>카운터·벽면 필름과 도배를 깔끔하게 마감합니다.</p>
+            <div class="tags"><span>인테리어 필름</span><span>실크 도배</span><span>카운터 랩핑</span></div>
+          </div>
+        </article>
+        <article class="craft">
+          <div class="ph"><img src="assets/craft-tile.jpg" alt="상가 바닥 타일과 데코타일을 시공하는 반장의 뒷모습" width="1000" height="667" loading="lazy"></div>
+          <span class="badge">05</span>
+          <div class="body">
+            <h3>타일·바닥 반장</h3><span class="en">TILER</span>
+            <p>바닥 타일·데코타일 수평과 줄눈을 잡습니다.</p>
+            <div class="tags"><span>대형 타일</span><span>데코타일</span><span>줄눈·실러</span></div>
+          </div>
+        </article>
+        <article class="craft">
+          <div class="ph"><img src="assets/craft-sign.jpg" alt="매장 파사드에 금속 프레임과 간판을 설치하는 반장의 뒷모습" width="1000" height="667" loading="lazy"></div>
+          <span class="badge">06</span>
+          <div class="body">
+            <h3>간판·금속 반장</h3><span class="en">METALWORK</span>
+            <p>파사드 금속 프레임과 간판을 정확히 설치합니다.</p>
+            <div class="tags"><span>금속 프레임</span><span>채널 간판</span><span>철제 집기</span></div>
           </div>
         </article>
       </div>
