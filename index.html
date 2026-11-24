@@ -999,7 +999,7 @@
 
     $("#resCaption").textContent = state.pyeong + " PY · " + ind.label + " · 부분 리모델링 " + r.keys.length + "개 공정";
     $("#resAmount").innerHTML = money(r.min) + ' <span class="tilde">~</span> ' + money(r.max) + '<span class="small">원</span>';
-    $("#resPerPyeong").textContent = "예상 " + r.days[0] + "–" + r.days[1] + "일";
+    $("#resPerPyeong").textContent = "예상 " + (r.days[0] === r.days[1] ? r.days[0] + "일" : r.days[0] + "–" + r.days[1] + "일");
     $("#resChip2").textContent = "선택 " + r.keys.length + "개 공정";
     $("#resWarn").innerHTML = "부분 공사는 <b>최소 " + man(MIN_PARTIAL) + "만 원</b>부터 진행합니다." +
       (r.floored ? " 고른 공정만으로는 그보다 낮게 나와 최소 기준이 적용되었습니다." : "") +
@@ -1007,8 +1007,8 @@
 
     var mid = Math.round((r.min + r.max)/2/10)*10;
     $("#bdMid").textContent = "MID " + money(mid);
-    var tot = 0;
-    r.parts.forEach(function(p){ tot += (p.min + p.max)/2; });
+    var tot = 0, sumMinP = 0;
+    r.parts.forEach(function(p){ tot += (p.min + p.max)/2; sumMinP += p.min; });
     var bar = "", list = "";
     r.parts.forEach(function(p){
       var pm = (p.min + p.max)/2;
@@ -1016,6 +1016,10 @@
       bar += '<i style="width:' + pct + '%;background:' + p.color + '"></i>';
       list += '<li><span class="sw" style="background:' + p.color + '"></span><span>' + p.label + '</span><span class="amt">' + man(p.min) + '–' + man(p.max) + '만</span></li>';
     });
+    if (r.floored) {
+      var add = Math.max(r.min - sumMinP, 0);
+      if (add > 0) list += '<li><span class="sw" style="background:#5B6270"></span><span>최소 진행 기준(출동·철거·현장 관리)</span><span class="amt">' + man(add) + '만 포함</span></li>';
+    }
     $("#bdBar").innerHTML = bar;
     $("#bdList").innerHTML = list;
 
