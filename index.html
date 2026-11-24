@@ -122,10 +122,11 @@
   .g-hint{display:flex;align-items:center;gap:6px;margin:10px var(--pad) 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
 
   /* craftsmen — 6 crew */
-  .team-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin:18px 0 0;padding:11px 13px;border:1px solid rgba(201,250,80,.3);border-radius:13px;background:linear-gradient(90deg,rgba(201,250,80,.14),rgba(201,250,80,.02))}
-  .team-line b{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:var(--accent);white-space:nowrap}
+  .team-line{display:block;margin:18px 0 0;padding:11px 13px;border:1px solid rgba(201,250,80,.3);border-radius:13px;background:linear-gradient(90deg,rgba(201,250,80,.14),rgba(201,250,80,.02))}
+  .team-line b{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:var(--accent);white-space:nowrap}
   .team-line b i{width:6px;height:6px;border-radius:50%;background:var(--accent);font-style:normal;display:block}
-  .team-line span{flex:1 1 150px;min-width:0;font-size:10.5px;line-height:1.5;color:var(--text-2);font-weight:600}
+  .tl-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .tl-chips span{font-size:10px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:#D6E8B4;border:1px solid rgba(201,250,80,.24);background:rgba(201,250,80,.08);border-radius:999px;padding:3px 8px;white-space:nowrap}
   .team{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
   .craft{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);position:relative}
   .craft .ph{position:relative;height:106px}
@@ -290,7 +291,9 @@
         <p>목공·전기·설비는 물론 필름·타일·간판까지 <b>6대 공정 직발주 반장 풀팀</b>.<br>중간 마진과 ‘관리비’가 끼어들 자리가 없습니다.</p>
       </div>
 
-      <div class="team-line reveal"><b><i aria-hidden="true"></i>6대 공정 · 반장 6명 풀팀</b><span>목공 / 전기·조명 / 설비·배관 / 필름·도배 / 타일·바닥 / 간판·금속</span></div>
+      <div class="team-line reveal"><b><i aria-hidden="true"></i>6대 공정 · 반장 6명 풀팀</b>
+        <div class="tl-chips"><span>목공</span><span>전기·조명</span><span>설비·배관</span><span>필름·도배</span><span>타일·바닥</span><span>간판·금속</span></div>
+      </div>
 
       <div class="team reveal">
         <article class="craft">
@@ -314,7 +317,7 @@
           <span class="badge">03</span>
           <div class="body">
             <h3>설비·배관 반장</h3><span class="en">PLUMBER</span>
-            <p>급배수·온수 용량·수전 정밀 시공</p>
+            <p>급배수·온수·수전 정밀 시공</p>
           </div>
         </article>
         <article class="craft">
