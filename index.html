@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090B">
-<title>스페이스랩 | 상가 인테리어 거품 ZERO 무료 견적 진단</title>
-<meta name="description" content="같은 20평 상가, 왜 누구는 3,500만 원이고 누구는 7,000만 원일까요? 다점포 현직 대표가 직접 검증한 공정별 표준 단가로 1분 만에 적정 견적 범위와 업종별 누수 포인트를 확인하세요.">
-<meta property="og:title" content="스페이스랩 | 상가 인테리어 거품 ZERO 무료 견적 진단">
-<meta property="og:description" content="1분이면 우리 상가의 적정 인테리어 견적 범위와 업종별 누수 포인트를 알 수 있습니다.">
+<title>스페이스랩 | 상가 부분 리모델링 전문 · 300만 원부터 3일 완성</title>
+<meta name="description" content="부분 리모델링·소규모 수리 전문. 조명·필름·목공·바닥·간판·설비 필요한 공정만 골라 반장님 직발주로 거품 없이 3일 완성. 최소 300만 원부터, 평수와 공정만 고르면 1분 만에 예상 견적이 나옵니다.">
+<meta property="og:title" content="스페이스랩 | 상가 부분 리모델링 전문 · 300만 원부터">
+<meta property="og:description" content="필요한 공정만 골라 반장님 직발주로 거품 없이 3일 완성. 최소 300만 원부터, 1분이면 예상 견적이 나옵니다.">
 <meta property="og:image" content="assets/hero-salon.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090A0C'/%3E%3Cpath d='M18 44V20h9.5c5.2 0 8.5 2.9 8.5 7.4 0 3.2-1.6 5.5-4.3 6.6L37 44h-6.4l-4.3-8.6H24V44h-6zm6-13.2h3.1c2 0 3.2-1.1 3.2-2.9s-1.2-2.9-3.2-2.9H24v5.8z' fill='%23C9FA50'/%3E%3C/svg%3E">
@@ -159,6 +159,37 @@
   .opt.wide .txt{display:flex;flex-direction:column;gap:1px}
   .opt .radio{flex:0 0 auto;width:16px;height:16px;border-radius:50%;border:1.5px solid #3A424E;transition:border-color .18s,background .18s}
   .opt input:checked+.box .radio{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 42%,transparent 46%)}
+  .opt .flag{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:2px 6px;line-height:1.5}
+
+  /* ---------- partial remodeling ---------- */
+  .hero-part{margin-top:17px;position:relative;border:1px solid rgba(201,250,80,.32);border-radius:var(--r-md);padding:13px 14px;background:linear-gradient(180deg,rgba(201,250,80,.12),rgba(201,250,80,.025));overflow:hidden}
+  .hero-part::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,250,80,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,250,80,.05) 1px,transparent 1px);background-size:20px 20px;pointer-events:none;mask-image:linear-gradient(200deg,#000,transparent 78%)}
+  .hero-part .tag{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;font-weight:800}
+  .hero-part .tag i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block}
+  .hero-part p{position:relative;z-index:1;margin:6px 0 0;font-size:12.5px;line-height:1.62;color:#D3DAC9}
+  .hero-part p b{color:#F3F4F1;font-weight:800}
+  .hero-part .pts{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .hero-part .pts span{font-size:10.5px;font-weight:700;color:#D6E8B4;border:1px solid rgba(201,250,80,.24);background:rgba(201,250,80,.08);border-radius:999px;padding:3px 8px}
+
+  .proc{display:none;margin-top:9px;border:1px solid var(--line);border-radius:var(--r-md);padding:12px;background:rgba(255,255,255,.022)}
+  .proc.on{display:block}
+  .proc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--text-2)}
+  .proc-head span{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.04em}
+  .proc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+  .pchip{position:relative;display:block;cursor:pointer}
+  .pchip input{position:absolute;opacity:0;pointer-events:none}
+  .pchip .bx{display:flex;flex-direction:column;gap:1px;height:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .16s,background .16s}
+  .pchip .bx b{font-size:11.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+  .pchip .bx small{font-size:9.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.01em}
+  .pchip input:checked+.bx{border-color:var(--accent);background:var(--accent-soft)}
+  .pchip input:checked+.bx b{color:var(--accent)}
+  .pchip input:checked+.bx small{color:#B2C39A}
+  .pchip:active .bx{transform:scale(.99)}
+  .proc-note{margin:9px 0 0;font-size:10.5px;color:var(--dim);line-height:1.6}
+
+  .notice{margin-top:10px;display:flex;gap:9px;border:1px solid rgba(201,250,80,.26);background:rgba(201,250,80,.055);border-radius:11px;padding:12px 13px;font-size:11.5px;line-height:1.62;color:#CBDAB9}
+  .notice b{color:#F3F4F1;font-weight:700}
+  .notice .ic{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:10px;font-weight:900;margin-top:2px;font-family:var(--mono)}
 
   /* result */
   .result{margin-top:18px;border-top:1px dashed var(--line);padding-top:18px}
@@ -362,6 +393,12 @@
       <h1>같은 20평 상가,<br>왜 누구는 <span class="hl">3,500만 원</span>이고<br>누구는 <span class="hl">7,000만 원</span>일까요<span class="q">?</span></h1>
       <p class="lead">차이는 실력이 아니라 <b>정보</b>에서 갈립니다.<br>수백 건의 상가 시공에서 뽑아낸 <b>공정별 표준 단가</b>로, 우리 매장의 적정 견적선과 새는 돈을 1분 만에 확인하세요.</p>
 
+      <div class="hero-part">
+        <div class="tag"><i aria-hidden="true"></i>부분 리모델링 · 소규모 수리 전문</div>
+        <p>남들이 <b>귀찮아서 거절하는 부분 리모델링</b>도, 필요한 공정만 골라 <b>반장님 직발주로 거품 없이 3일 완성</b>합니다.</p>
+        <div class="pts"><span>최소 300만 원부터</span><span>공정별 선택 시공</span><span>사진 2~3장이면 당일 가견적</span></div>
+      </div>
+
       <div class="hero-actions">
         <button class="btn btn-primary" type="button" data-scroll="#calc">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -393,7 +430,7 @@
       <div class="sec-head reveal">
         <div class="sec-meta"><span class="code">DWG-01</span><span>견적 진단</span><span class="sep"></span><span>1 MIN</span></div>
         <h2>1분이면, 우리 매장의<br>적정 견적선이 보입니다</h2>
-        <p>업종과 평수, 공사 범위만 고르세요. 결과는 즉시 나옵니다.</p>
+        <p>업종과 평수, 그리고 <b style="color:var(--text-2)">필요한 공정</b>만 고르세요. 결과는 즉시 나옵니다.</p>
       </div>
 
       <div class="calc reveal">
@@ -442,23 +479,37 @@
         <div class="field">
           <div class="field-label"><span>공사 범위</span><span class="hint">SCOPE</span></div>
           <div style="display:grid;gap:7px" role="radiogroup" aria-label="공사 범위 선택">
-            <label class="opt wide"><input type="radio" name="scope" value="full" checked><span class="box"><span class="radio" aria-hidden="true"></span><span class="txt"><b>전체 신축 / 리모델링</b><small>기존 마감을 걷어내고 새로 짓는 수준</small></span></span></label>
-            <label class="opt wide"><input type="radio" name="scope" value="part"><span class="box"><span class="radio" aria-hidden="true"></span><span class="txt"><b>부분 보수 · 리뉴얼</b><small>도장·바닥·집기 일부만 손보는 범위</small></span></span></label>
+            <label class="opt wide"><input type="radio" name="scope" value="partial" checked><span class="box"><span class="radio" aria-hidden="true"></span><span class="txt"><b>부분 리모델링 (필요한 공정만)</b><small>조명·필름·목공·바닥·간판·설비 중 필요한 것만 · 최소 300만 원</small></span><span class="flag">추천</span></span></label>
+            <label class="opt wide"><input type="radio" name="scope" value="full"><span class="box"><span class="radio" aria-hidden="true"></span><span class="txt"><b>전체 신축 / 리모델링</b><small>기존 마감을 걷어내고 새로 짓는 수준</small></span></span></label>
             <label class="opt wide"><input type="radio" name="scope" value="gut"><span class="box"><span class="radio" aria-hidden="true"></span><span class="txt"><b>철거 포함 올수리</b><small>철거·폐기물·설비 교체까지 전부</small></span></span></label>
+          </div>
+
+          <!-- 부분 리모델링 세부 공정 -->
+          <div class="proc on" id="procBox">
+            <div class="proc-head"><span>필요한 공정만 고르세요 (복수 선택)</span><span id="procCount">2 / 6 선택</span></div>
+            <div class="proc-grid">
+              <label class="pchip"><input type="checkbox" name="proc" value="light" checked><span class="bx"><b>조명·전기 교체</b><small>다운라이트 · 회로</small></span></label>
+              <label class="pchip"><input type="checkbox" name="proc" value="film"><span class="bx"><b>인테리어 필름·도배</b><small>필름 · 도배 · 도장</small></span></label>
+              <label class="pchip"><input type="checkbox" name="proc" value="wood"><span class="bx"><b>목공·가벽·카운터</b><small>가벽 · 집기 · 천장</small></span></label>
+              <label class="pchip"><input type="checkbox" name="proc" value="floor" checked><span class="bx"><b>바닥(데코타일·에폭시)</b><small>데코타일 · 에폭시</small></span></label>
+              <label class="pchip"><input type="checkbox" name="proc" value="sign"><span class="bx"><b>간판·파사드</b><small>간판 · 외부 사인</small></span></label>
+              <label class="pchip"><input type="checkbox" name="proc" value="pipe"><span class="bx"><b>배관·설비</b><small>급배수 · 온수 · 덕트</small></span></label>
+            </div>
+            <p class="proc-note">※ 3개 이상 선택 시 현장 관리비 통합으로 5% 절감이 반영됩니다. 공정이 늘면 공정 기간도 늘어납니다.</p>
           </div>
         </div>
 
         <!-- 결과 -->
         <div class="result" id="result" aria-live="polite">
           <div class="res-card">
-            <div class="cap"><span id="resCaption">20 PY · 미용실·뷰티샵 · 전체 리모델링</span></div>
-            <div class="res-amount" id="resAmount">3,800만 <span class="tilde">~</span> 6,400만<span class="small">원</span></div>
+            <div class="cap"><span id="resCaption">20 PY · 미용실·뷰티샵 · 부분 리모델링 2개 공정</span></div>
+            <div class="res-amount" id="resAmount">440만 <span class="tilde">~</span> 680만<span class="small">원</span></div>
             <div class="res-meta">
-              <span class="chip" id="resPerPyeong">평당 190–320만</span>
-              <span class="chip">자재·인건비 포함</span>
+              <span class="chip" id="resPerPyeong">예상 2–4일</span>
+              <span class="chip" id="resChip2">선택 2개 공정</span>
               <span class="chip">VAT 별도</span>
             </div>
-            <p class="res-warn">이 범위를 크게 벗어난 견적은 <b>빠진 공정이 있거나</b>, <b>단가가 부풀려져 있을 가능성</b>이 큽니다.</p>
+            <p class="res-warn" id="resWarn">부분 공사는 <b>최소 300만 원</b>부터 진행합니다. 이보다 크게 낮은 견적은 <b>철거·양중비</b>나 <b>기존 설비 접속</b>이 빠져 있을 가능성이 큽니다.</p>
           </div>
 
           <div class="breakdown">
@@ -468,8 +519,8 @@
           </div>
 
           <div class="leak">
-            <h3><span class="b">주의</span> 이 업종에서 새는 돈 <span id="leakCount">3</span>가지</h3>
-            <p id="leakIntro">견적서에서 아래 항목이 뭉뚱그려져 있으면, 대부분 여기서 추가금이 발생합니다.</p>
+            <h3><span class="b">주의</span> <span id="leakTitle">부분 공사에서 새는 돈</span> <span id="leakCount">3</span>가지</h3>
+            <p id="leakIntro">작은 공사일수록 견적서가 한 줄로 뭉쳐서 옵니다. 아래 항목이 빠져 있으면 나중에 추가금으로 돌아옵니다.</p>
             <ol id="leakList"></ol>
           </div>
 
@@ -479,6 +530,20 @@
 
       <div style="margin-top:16px" class="reveal">
         <button class="btn btn-primary" type="button" data-scroll="#apply">이 견적선으로 비교견적 받기</button>
+      </div>
+
+      <div class="reveal" style="margin-top:26px">
+        <div class="bd-head" style="font-size:12.5px;color:var(--text)"><span>부분 공정별 기준 단가</span><span>20평 실측 예시 · VAT 별도</span></div>
+        <div class="margin-table" style="margin-top:9px" role="table" aria-label="부분 공정별 기준 단가">
+          <div class="row head"><div role="columnheader">공정</div><div role="columnheader">20평 기준</div><div role="columnheader">공정 기간</div></div>
+          <div class="row"><div class="lbl" role="cell">조명·전기 교체</div><div class="v1" role="cell">240–340만</div><div class="v2" role="cell">1–2일</div></div>
+          <div class="row"><div class="lbl" role="cell">인테리어 필름·도배</div><div class="v1" role="cell">160–240만</div><div class="v2" role="cell">1–2일</div></div>
+          <div class="row"><div class="lbl" role="cell">목공·가벽·카운터</div><div class="v1" role="cell">350–550만</div><div class="v2" role="cell">2–3일</div></div>
+          <div class="row"><div class="lbl" role="cell">바닥(데코타일·에폭시)</div><div class="v1" role="cell">210–350만</div><div class="v2" role="cell">1일</div></div>
+          <div class="row"><div class="lbl" role="cell">간판·파사드</div><div class="v1" role="cell">250–600만</div><div class="v2" role="cell">2–3일</div></div>
+          <div class="row"><div class="lbl" role="cell">배관·설비</div><div class="v1" role="cell">250–350만</div><div class="v2" role="cell">1–2일</div></div>
+        </div>
+        <p class="margin-note">※ 자재 등급·철거 여부·층고·반입 동선에 따라 달라지는 기준 단가입니다. 필요한 공정만 골라 진행하는 것이 부분 리모델링의 핵심입니다.</p>
       </div>
     </div>
   </section>
@@ -561,7 +626,7 @@
       <div class="sec-head reveal">
         <div class="sec-meta"><span class="code">DWG-04</span><span>비교견적 신청</span><span class="sep"></span><span>DB</span></div>
         <h2>우리 매장 조건으로<br>3곳 비교견적을 받아보세요</h2>
-        <p>적정선을 알고 받는 견적과, 모르고 받는 견적은 금액이 다릅니다. 조건을 남겨주시면 검증된 시공 파트너의 비교견적을 정리해 드립니다.</p>
+        <p>적정선을 알고 받는 견적과, 모르고 받는 견적은 금액이 다릅니다. <b style="color:var(--text-2)">부분 리모델링·소규모 수리도 최소 300만 원부터</b> 접수되며, 조건을 남겨주시면 검증된 시공 파트너의 비교견적을 정리해 드립니다.</p>
       </div>
 
       <div class="form-card reveal" id="formCard">
@@ -586,11 +651,13 @@
             <div class="row" id="rowBudget">
               <div class="lbl">가용 예산 <span class="req">*</span></div>
               <div class="grid-2" role="radiogroup" aria-label="가용 예산">
-                <label class="opt"><input type="radio" name="budget" value="3,000만 원 이하"><span class="box"><b>3,000만 원 이하</b></span></label>
-                <label class="opt"><input type="radio" name="budget" value="3,000~5,000만 원"><span class="box"><b>3,000~5,000만 원</b></span></label>
+                <label class="opt" style="grid-column:1/-1"><input type="radio" name="budget" value="300만~1,000만 원 (부분 리모델링)"><span class="box" style="flex-direction:row;align-items:center;gap:8px"><b>300만~1,000만 원</b><small style="margin-left:auto;text-align:right">부분 리모델링</small></span></label>
+                <label class="opt"><input type="radio" name="budget" value="1,000만~3,000만 원"><span class="box"><b>1,000만~3,000만 원</b></span></label>
+                <label class="opt"><input type="radio" name="budget" value="3,000만~5,000만 원"><span class="box"><b>3,000만~5,000만 원</b></span></label>
                 <label class="opt"><input type="radio" name="budget" value="5,000만~1억 원"><span class="box"><b>5,000만~1억 원</b></span></label>
-                <label class="opt"><input type="radio" name="budget" value="1억 원 이상"><span class="box"><b>1억 원 이상</b></span></label>
+                <label class="opt" style="grid-column:1/-1"><input type="radio" name="budget" value="1억 원 이상"><span class="box"><b>1억 원 이상</b></span></label>
               </div>
+              <div class="notice"><span class="ic" aria-hidden="true">i</span><span>소규모 공사는 <b>최소 300만 원 이상</b>부터 진행 가능하며, 접수 후 <b>카톡으로 현장 사진 2~3장</b>만 보내주시면 <b>당일 가견적</b>을 드립니다.</span></div>
               <p class="err">가용 예산 구간을 선택해 주세요</p>
             </div>
 
@@ -608,7 +675,7 @@
 
             <div class="row">
               <div class="lbl">요청사항 <span style="color:var(--muted);font-weight:600">(선택)</span></div>
-              <textarea class="inp" id="fMemo" name="memo" placeholder="예: 샴푸대 4개, 창고 분리 희망. 기존 업체가 철거비를 따로 청구했는데 정상인가요?"></textarea>
+              <textarea class="inp" id="fMemo" name="memo" placeholder="예: 샴푸대 4개, 창고 분리 희망. 간판만 교체하고 싶어요. 기존 업체가 철거비를 따로 청구했는데 정상인가요?"></textarea>
             </div>
 
             <label class="consent" for="fAgree">
@@ -630,7 +697,7 @@
           <div class="done" id="done">
             <div class="badge"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
             <h3>접수 완료했습니다</h3>
-            <p>담당자가 조건을 검토한 뒤 <b style="color:var(--text)">영업일 기준 24시간 이내</b>에 연락드립니다.<br>급하신 경우 문자로 남겨주셔도 좋습니다.</p>
+            <p>담당자가 조건을 검토한 뒤 <b style="color:var(--text)">영업일 기준 24시간 이내</b>에 연락드립니다.<br><b style="color:var(--text)">카톡으로 현장 사진 2~3장</b>만 보내주시면 <b style="color:var(--text)">당일 가견적</b>을 드립니다.</p>
             <div class="receipt" id="receipt"></div>
 
             <div class="chk">
@@ -677,6 +744,8 @@
         <h2>자주 묻는 질문</h2>
       </div>
       <div class="faq reveal">
+        <details class="faq-item" open><summary><span class="q">Q</span><span>부분 리모델링도 해 주시나요? 최소 금액이 있나요?</span><span class="pm" aria-hidden="true"></span></summary><div class="a">네, <b>부분 리모델링이 전문 분야입니다.</b> 규모가 작아 일반 업체가 거절하는 현장을 반장님 직발주로 진행합니다. 소규모 공사는 <b>최소 300만 원 이상</b>부터 가능하며, 조명·필름·목공·바닥·간판·배관 중 필요한 공정만 골라 진행합니다. 공정이 1~2개면 통상 3일 안에 마무리됩니다.</div></details>
+        <details class="faq-item"><summary><span class="q">Q</span><span>현장 사진만 보내면 가견적이 되나요?</span><span class="pm" aria-hidden="true"></span></summary><div class="a">됩니다. 신청 후 카톡으로 <b>매장 전체 사진 2~3장</b>과 필요한 부분(바닥·간판·조명 등)을 보내주시면, 평수와 공정 기준으로 <b>당일 가견적</b>을 드립니다. 정확한 금액은 실측 후 확정됩니다.</div></details>
         <details class="faq-item"><summary><span class="q">Q</span><span>진단과 비교견적이 정말 무료인가요?</span><span class="pm" aria-hidden="true"></span></summary><div class="a">네. 견적 진단과 비교견적 안내는 <b>비용이 없습니다.</b> 시공을 진행하실 때만 공사비가 발생하며, 상담 과정에서 비용을 먼저 요구하지 않습니다.</div></details>
         <details class="faq-item"><summary><span class="q">Q</span><span>계산된 금액과 실제 견적이 다를 수 있나요?</span><span class="pm" aria-hidden="true"></span></summary><div class="a">표준 단가 기준의 <b>예상 범위</b>입니다. 전기 계약 용량 증설, 배관 상태, 층고, 엘리베이터 사용 가능 여부, 야간 작업 여부에 따라 달라질 수 있습니다. 다만 이 범위를 크게 벗어나는 견적은 근거를 확인하실 것을 권합니다.</div></details>
         <details class="faq-item"><summary><span class="q">Q</span><span>비교견적은 몇 곳에서 받나요?</span><span class="pm" aria-hidden="true"></span></summary><div class="a">조건에 맞는 시공 파트너 <b>2~3곳</b>의 견적을 같은 기준으로 정리해 비교해 드립니다. 업체별로 빠진 공정이 무엇인지 함께 표시합니다.</div></details>
@@ -702,7 +771,7 @@
 
 <div class="sticky-cta" id="stickyCta">
   <div class="inner">
-    <div class="txt"><b>적정선을 알고 견적 받으세요</b><span>무료 · 1분 · 즉시 결과</span></div>
+    <div class="txt"><b>부분 리모델링 300만부터</b><span>현장 사진 2~3장이면 당일 가견적</span></div>
     <button class="btn btn-primary" type="button" data-scroll="#apply">신청하기</button>
   </div>
 </div>
@@ -753,7 +822,7 @@
   var CONFIG = {
     brand: "스페이스랩",
     brandEn: "SPACE LAB",
-    taglineShort: "다점포 현직 대표가 직접 검증",
+    taglineShort: "다점포 현직 대표 · 부분 리모델랑 전문",
     endpoint: "https://script.google.com/macros/s/AKfycbwSda_z3hDY8v2E8RNMCfwShzfKMXyszx7EHx73nerq3u_HTNLV51v7_7FS_fQqUJNr/exec",
     bizInfo: "상호 · 대표 · 사업자등록번호 · 주소는 실제 정보로 교체됩니다.",
     contact: "연락처는 실제 정보로 교체됩니다."
@@ -790,10 +859,31 @@
       ]}
   };
   var SCOPE = {
+    partial: { label:"부분 리모델링", f:1.00 },
     full: { label:"전체 리모델링", f:1.00 },
-    part: { label:"부분 보수·리뉴얼", f:0.45 },
     gut:  { label:"철거 포함 올수리", f:1.18 }
   };
+
+  /* ===== 부분 리모델링 공정 단가 (만 원 단위)
+     base: 착수 기본비 / lo·hi: 평당 단가 / fixed: 면적 무관 고정 범위 / days: 공정 기간 */
+  var PROCESS = {
+    light: { label:"조명·전기 교체", base:120, lo:6, hi:11, days:[1,2], color:"#C9FA50",
+             ind:{ cafe:1.15, salon:1.05, office:1.00, retail:1.00 } },
+    film:  { label:"인테리어 필름·도배", base:60, lo:5, hi:9, days:[1,2], color:"#8FD3A8" },
+    wood:  { label:"목공·가벽·카운터", base:150, lo:10, hi:20, days:[2,3], color:"#6FA8E8" },
+    floor: { label:"바닥(데코타일·에폭시)", base:50, lo:8, hi:15, days:[1,1], color:"#A88FE8" },
+    sign:  { label:"간판·파사드", fixed:[250,600], days:[2,3], color:"#E8C46F" },
+    pipe:  { label:"배관·설비", base:150, lo:5, hi:10, days:[1,2], color:"#E88F8F",
+             ind:{ cafe:1.25, salon:1.15, office:0.95, retail:1.00 } }
+  };
+  var PROC_ORDER = ["light","film","wood","floor","sign","pipe"];
+  var MIN_PARTIAL = 300;
+
+  var PARTIAL_LEAKS = [
+    ["'최소 공사'라며 붙는 부르는 값","공정이 몇 개 없는데 견적이 500만 원을 넘는다면, 공정 단가가 아니라 '최소 공사비'를 붙인 경우가 많습니다. 견적서에 공정별 단가가 숫자로 적혀 있는지 확인하세요."],
+    ["철거·양중·폐기물 처리비 누락","부분 공사일수록 기존 것을 뜯어내는 비용이 따로 붙습니다. '철거 및 기타' 한 줄로 묶여 있는지, 아예 빠졌는지 보세요. 착공 후 추가금이 되는 1순위 항목입니다."],
+    ["기존 설비와의 접속(전기 용량·배관)","바닥재만 갈아도 기존 배선·배관과 만나는 지점에서 작업이 생깁니다. 새 자재 단가만 비교하고 접속 비용을 빼고 보면, 나중에 '추가 공사'가 됩니다."]
+  ];
 
   var $  = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
@@ -815,7 +905,7 @@
     return man(n) + "만";
   }
 
-  var state = { industry:"salon", pyeong:20, scope:"full" };
+  var state = { industry:"salon", pyeong:20, scope:"partial", procs:{ light:true, floor:true } };
   var lastEstimate = { min:0, max:0, text:"" };
 
   /* ---------------- 눈금자 ---------------- */
@@ -836,14 +926,47 @@
     return { min: round10(state.pyeong * ind.min * sc.f * sf), max: round10(state.pyeong * ind.max * sc.f * sf), ind: ind, sc: sc };
   }
 
+  function activeProcs(){
+    return PROC_ORDER.filter(function(k){ return !!state.procs[k]; });
+  }
+  function procRange(key){
+    var p = PROCESS[key];
+    var f = (p.ind && p.ind[state.industry]) || 1;
+    if (p.fixed) return [ Math.round(p.fixed[0]*f), Math.round(p.fixed[1]*f) ];
+    return [ Math.round((p.base + p.lo*state.pyeong)*f), Math.round((p.base + p.hi*state.pyeong)*f) ];
+  }
+  function computePartial(){
+    var keys = activeProcs();
+    if (!keys.length) keys = ["light"];
+    var sf = scaleFactor(state.pyeong);
+    var combo = keys.length >= 3 ? 0.95 : (keys.length === 2 ? 0.98 : 1);
+    var parts = [], sumMin = 0, sumMax = 0, d0 = 0, d1 = 0;
+    keys.forEach(function(k){
+      var rg = procRange(k), p = PROCESS[k];
+      var lo = Math.round(rg[0]*sf*combo), hi = Math.round(rg[1]*sf*combo);
+      sumMin += lo; sumMax += hi;
+      d0 += p.days[0]; d1 += p.days[1];
+      parts.push({ key:k, label:p.label, color:p.color, min:lo, max:hi });
+    });
+    var floored = false;
+    var min = round10(sumMin), max = round10(sumMax);
+    if (min < MIN_PARTIAL) { min = MIN_PARTIAL; max = Math.max(max, MIN_PARTIAL + 80); floored = true; }
+    return { min:min, max:max, parts:parts, keys:keys, days:[d0,d1], floored:floored };
+  }
+
   function render(){
-    var r = compute(), ind = r.ind, sc = r.sc;
+    var ind = INDUSTRY[state.industry];
+    if (state.scope === "partial") return renderPartial(ind);
+
+    var r = compute(), sc = r.sc;
     lastEstimate.min = r.min; lastEstimate.max = r.max;
     lastEstimate.text = money(r.min) + " ~ " + money(r.max) + "원";
 
     $("#resCaption").textContent = state.pyeong + " PY · " + ind.label + " · " + sc.label;
     $("#resAmount").innerHTML = money(r.min) + ' <span class="tilde">~</span> ' + money(r.max) + '<span class="small">원</span>';
     $("#resPerPyeong").textContent = "평당 " + ind.min + "–" + ind.max + "만";
+    $("#resChip2").textContent = "자재·인권비 포함";
+    $("#resWarn").innerHTML = "이 범위를 크게 벗어난 견적은 <b>빠진 공정이 있거나</b>, <b>단가가 부풀려져 있을 가능성</b>이 큽니다.";
 
     var mid = Math.round((r.min + r.max)/2/10)*10;
     $("#bdMid").textContent = "MID " + money(mid);
@@ -856,6 +979,8 @@
     $("#bdBar").innerHTML = bar;
     $("#bdList").innerHTML = list;
 
+    $("#leakTitle").textContent = "이 업종에서 새는 돈";
+    $("#leakIntro").textContent = "견적서에서 아래 항목이 뭉뚱그려져 있으면, 대부분 여기서 추가금이 발생합니다.";
     $("#leakCount").textContent = ind.leaks.length;
     $("#leakList").innerHTML = ind.leaks.map(function(l){
       return "<li><b>" + l[0] + "</b><span>" + l[1] + "</span></li>";
@@ -863,6 +988,56 @@
 
     var marker = $("#rulerMarker");
     if (marker) marker.style.left = (((state.pyeong-5)/(150-5))*100).toFixed(2) + "%";
+  }
+
+  function renderPartial(ind){
+    var r = computePartial();
+    lastEstimate.min = r.min; lastEstimate.max = r.max;
+    lastEstimate.text = money(r.min) + " ~ " + money(r.max) + "원";
+
+    $("#resCaption").textContent = state.pyeong + " PY · " + ind.label + " · 부분 리모델랑 " + r.keys.length + "개 공정";
+    $("#resAmount").innerHTML = money(r.min) + ' <span class="tilde">~</span> ' + money(r.max) + '<span class="small">원</span>';
+    $("#resPerPyeong").textContent = "예상 " + r.days[0] + "–" + r.days[1] + "일";
+    $("#resChip2").textContent = "선택 " + r.keys.length + "개 공정";
+    $("#resWarn").innerHTML = "부분 공사는 <b>최소 " + man(MIN_PARTIAL) + "만 원</b>부터 진행합니다." +
+      (r.floored ? " 고른 공정만으로는 그보다 낮게 나와 최소 기준이 적용되었습니다." : "") +
+      " 이 범위보다 크게 낮은 견적은 <b>철거·양중비</b>나 <b>기존 설비 접속</b>이 빠져 있을 가능성이 큽니다.";
+
+    var mid = Math.round((r.min + r.max)/2/10)*10;
+    $("#bdMid").textContent = "MID " + money(mid);
+    var tot = 0;
+    r.parts.forEach(function(p){ tot += (p.min + p.max)/2; });
+    var bar = "", list = "";
+    r.parts.forEach(function(p){
+      var pm = (p.min + p.max)/2;
+      var pct = tot ? Math.round(pm/tot*100) : 0;
+      bar += '<i style="width:' + pct + '%;background:' + p.color + '"></i>';
+      list += '<li><span class="sw" style="background:' + p.color + '"></span><span>' + p.label + '</span><span class="amt">' + man(p.min) + '–' + man(p.max) + '만</span></li>';
+    });
+    $("#bdBar").innerHTML = bar;
+    $("#bdList").innerHTML = list;
+
+    $("#leakTitle").textContent = "부분 공사에서 새는 돈";
+    $("#leakIntro").textContent = "작은 공사일수록 견적서가 한 줄로 뭉쳐서 옵니다. 아래 항목이 빠져 있으면 나중에 추가금으로 돌아옵니다.";
+    $("#leakCount").textContent = PARTIAL_LEAKS.length;
+    $("#leakList").innerHTML = PARTIAL_LEAKS.map(function(l){
+      return "<li><b>" + l[0] + "</b><span>" + l[1] + "</span></li>";
+    }).join("");
+
+    var marker = $("#rulerMarker");
+    if (marker) marker.style.left = (((state.pyeong-5)/(150-5))*100).toFixed(2) + "%";
+  }
+
+  function updateProcCount(){
+    var el = $("#procCount"); if (!el) return;
+    el.textContent = activeProcs().length + " / " + PROC_ORDER.length + " 선택";
+  }
+
+  function scopeText(){
+    if (state.scope !== "partial") return SCOPE[state.scope].label;
+    var names = activeProcs().map(function(k){ return PROCESS[k].label; });
+    if (!names.length) names = [PROCESS.light.label];
+    return "부분 리모델랑 · " + names.join(" + ");
   }
 
   function syncPyeong(v, from){
@@ -879,7 +1054,24 @@
     el.addEventListener("change", function(){ state.industry = el.value; render(); });
   });
   $$('input[name="scope"]').forEach(function(el){
-    el.addEventListener("change", function(){ state.scope = el.value; render(); });
+    el.addEventListener("change", function(){
+      state.scope = el.value;
+      var box = $("#procBox");
+      if (box) box.classList.toggle("on", state.scope === "partial");
+      if (state.scope === "partial" && !activeProcs().length) {
+        state.procs.light = true;
+        var cb = $('input[name="proc"][value="light"]'); if (cb) cb.checked = true;
+        updateProcCount();
+      }
+      render();
+    });
+  });
+  $$('input[name="proc"]').forEach(function(el){
+    el.addEventListener("change", function(){
+      state.procs[el.value] = el.checked;
+      updateProcCount();
+      render();
+    });
   });
   $("#pyeongRange").addEventListener("input", function(e){ syncPyeong(e.target.value, "range"); });
   $("#pyeongNum").addEventListener("input", function(e){
@@ -975,7 +1167,8 @@
       submittedAt: new Date().toISOString(),
       industry: INDUSTRY[state.industry].label,
       pyeong: state.pyeong,
-      scope: SCOPE[state.scope].label,
+      scope: scopeText(),
+      processes: state.scope === "partial" ? activeProcs().map(function(k){ return PROCESS[k].label; }).join(" + ") : "",
       estimate: lastEstimate.text,
       region: $("#fRegion").value.trim(),
       startWhen: ($('input[name="startWhen"]:checked')||{}).value || "",
@@ -1024,7 +1217,7 @@
 
   function showDone(id){
     $("#receipt").innerHTML =
-      "<div><b>업종</b> " + INDUSTRY[state.industry].label + " · " + state.pyeong + "평 · " + SCOPE[state.scope].label + "</div>" +
+      "<div><b>업종</b> " + INDUSTRY[state.industry].label + " · " + state.pyeong + "평 · " + scopeText() + "</div>" +
       "<div><b>예상 범위</b> " + lastEstimate.text + "</div>" +
       "<div><b>지역</b> " + $("#fRegion").value.trim() + " · <b>예산</b> " + ($('input[name="budget"]:checked')||{}).value + "</div>" +
       "<div><b>연락처</b> " + $("#fPhone").value.trim() + "</div>" +
@@ -1050,11 +1243,12 @@
   $$("[data-tagline-short]").forEach(function(el){ el.textContent = CONFIG.taglineShort; });
   $$("[data-biz]").forEach(function(el){ el.textContent = CONFIG.bizInfo; });
   $$("[data-contact]").forEach(function(el){ el.textContent = CONFIG.contact; });
-  document.title = CONFIG.brand + " | 상가 인테리어 거품 ZERO 무료 견적 진단";
+  document.title = CONFIG.brand + " | 상가 부분 리모델랑 전문 · 300만 원부터 3일 완성";
   $("#year").textContent = new Date().getFullYear();
 
   buildRuler();
   syncPyeong(20, null);
+  updateProcCount();
 })();
 </script>
 </body>
