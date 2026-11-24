@@ -388,6 +388,24 @@
     .craft p{font-size:11.5px}
     .ind-card .ph{height:96px}
   }
+  /* cases module — filter tabs + 2col grid + more */
+  .cc-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 11px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cc-tabs::-webkit-scrollbar{display:none}
+  .cc-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:33px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text-2);font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+  .cc-tab em{font-family:var(--mono);font-style:normal;font-size:9.5px;color:var(--dim);font-weight:700}
+  .cc-tab.on{background:linear-gradient(180deg,#E6FF93 0%,#C9FA50 62%);color:var(--accent-ink);border-color:#8FB81E;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #74960C,0 12px 20px -14px rgba(201,250,80,.9)}
+  .cc-tab.on em{color:#3F5306}
+  .cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .cc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--surface)}
+  .cc img{width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;background:#0B0D11}
+  .cc-b{padding:8px 9px 10px}
+  .cc-tag{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--accent);font-weight:700}
+  .cc h4{margin:2px 0 0;font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .cc-meta{margin:4px 0 0;font-size:9.5px;line-height:1.5;color:var(--muted);letter-spacing:-.015em}
+  .cc-meta b{display:inline-block;margin-top:2px;color:var(--text-2);font-weight:800}
+  .cc-more{display:block;width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);border-bottom-width:3px;border-bottom-color:#05080C;background:linear-gradient(180deg,#1B222C 0%,#121820 100%);color:var(--text-2);font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+  .cc-more:active{transform:translateY(2px)}
+  .cc-note{margin:11px 0 0;font-family:var(--mono);font-size:9px;line-height:1.7;letter-spacing:.02em;color:var(--dim);text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -580,31 +598,14 @@
   <section class="block" id="reference">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-meta"><span class="code">DWG-02</span><span>현장 레퍼런스</span><span class="sep"></span><span>REF</span></div>
-        <h2>업종마다 원가를 만드는<br>공정이 다릅니다</h2>
-        <p>같은 마감재를 써도, 물과 전기가 어디로 지나가느냐가 총액을 바꿉니다.</p>
-      </div>
-    </div>
-    <div class="gallery reveal" role="list">
-      <div class="g-item" role="listitem">
-        <img src="assets/hero-salon.jpg" alt="월넛 원목 패널과 조명으로 마감한 미용실 내부" width="1100" height="733" loading="lazy">
-        <div class="gd"><div class="tag">BEAUTY · 20PY</div><h4>미용실 · 뷰티샵</h4><p>샴푸대 급배수 · 온수 용량 · 조명 회로 분리</p></div>
-      </div>
-      <div class="g-item" role="listitem">
-        <img src="assets/cafe.jpg" alt="따뜻한 조명과 원목 카운터의 카페 내부" width="1000" height="666" loading="lazy">
-        <div class="gd"><div class="tag">F&amp;B · 25PY</div><h4>카페 · 다이닝</h4><p>덕트 경로 · 전기 증설 · 유분 트랩</p></div>
-      </div>
-      <div class="g-item" role="listitem">
-        <img src="assets/office.jpg" alt="우드 슬랫 파티션과 간접조명의 오피스 내부" width="1000" height="666" loading="lazy">
-        <div class="gd"><div class="tag">OFFICE · 40PY</div><h4>오피스 · 클리닉</h4><p>칸막이 방음 · 천장 배관 · 바닥 배선</p></div>
-      </div>
-      <div class="g-item" role="listitem">
-        <img src="assets/retail.jpg" alt="슬랫 진열벽과 스톤 카운터의 소매 매장" width="1000" height="666" loading="lazy">
-        <div class="gd"><div class="tag">RETAIL · 15PY</div><h4>소매 · 부티크</h4><p>집기비 분리 · 간판 별도 · 자재 등급 명기</p></div>
+        <div class="sec-meta"><span class="code">DWG-02</span><span>현장 레퍼런스</span><span class="sep"></span><span>32 CASES</span></div>
+        <h2>스텐·우드·도장으로 마감한<br>실제 상가 32곳</h2>
+        <p>같은 마감재를 써도, 물과 전기가 어디로 지나가느냐가 총액을 바꿉니다. 업종 탭으로 골라 보세요.</p>
       </div>
     </div>
     <div class="wrap">
-      <div class="g-hint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> 옆으로 넘겨 보세요</div>
+      <div class="cases reveal" data-cases="full"></div>
+      <p class="cc-note">업종 · 평수 · 마감 · 공사기간 · 금액은 실시공 기준입니다. 현장 상태에 따라 달라질 수 있습니다.</p>
     </div>
   </section>
 
@@ -882,6 +883,7 @@
   </div>
 </div>
 
+<script src="assets/cases.js" defer></script>
 <script>
 (function(){
   "use strict";
