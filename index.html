@@ -822,7 +822,7 @@
   var CONFIG = {
     brand: "스페이스랩",
     brandEn: "SPACE LAB",
-    taglineShort: "다점포 현직 대표 · 부분 리모델랑 전문",
+    taglineShort: "다점포 현직 대표 · 부분 리모델링 전문",
     endpoint: "https://script.google.com/macros/s/AKfycbwSda_z3hDY8v2E8RNMCfwShzfKMXyszx7EHx73nerq3u_HTNLV51v7_7FS_fQqUJNr/exec",
     bizInfo: "상호 · 대표 · 사업자등록번호 · 주소는 실제 정보로 교체됩니다.",
     contact: "연락처는 실제 정보로 교체됩니다."
@@ -995,7 +995,7 @@
     lastEstimate.min = r.min; lastEstimate.max = r.max;
     lastEstimate.text = money(r.min) + " ~ " + money(r.max) + "원";
 
-    $("#resCaption").textContent = state.pyeong + " PY · " + ind.label + " · 부분 리모델랑 " + r.keys.length + "개 공정";
+    $("#resCaption").textContent = state.pyeong + " PY · " + ind.label + " · 부분 리모델링 " + r.keys.length + "개 공정";
     $("#resAmount").innerHTML = money(r.min) + ' <span class="tilde">~</span> ' + money(r.max) + '<span class="small">원</span>';
     $("#resPerPyeong").textContent = "예상 " + r.days[0] + "–" + r.days[1] + "일";
     $("#resChip2").textContent = "선택 " + r.keys.length + "개 공정";
@@ -1037,7 +1037,7 @@
     if (state.scope !== "partial") return SCOPE[state.scope].label;
     var names = activeProcs().map(function(k){ return PROCESS[k].label; });
     if (!names.length) names = [PROCESS.light.label];
-    return "부분 리모델랑 · " + names.join(" + ");
+    return "부분 리모델링 · " + names.join(" + ");
   }
 
   function syncPyeong(v, from){
@@ -1243,7 +1243,7 @@
   $$("[data-tagline-short]").forEach(function(el){ el.textContent = CONFIG.taglineShort; });
   $$("[data-biz]").forEach(function(el){ el.textContent = CONFIG.bizInfo; });
   $$("[data-contact]").forEach(function(el){ el.textContent = CONFIG.contact; });
-  document.title = CONFIG.brand + " | 상가 부분 리모델랑 전문 · 300만 원부터 3일 완성";
+  document.title = CONFIG.brand + " | 상가 부분 리모델링 전문 · 300만 원부터 3일 완성";
   $("#year").textContent = new Date().getFullYear();
 
   buildRuler();
