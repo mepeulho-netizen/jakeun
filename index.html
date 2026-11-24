@@ -26,7 +26,7 @@
   body{
     margin:0;background:var(--bg);color:var(--text);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-    font-size:16px;line-height:1.6;letter-spacing:-.01em;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
     padding-bottom:env(safe-area-inset-bottom);
   }
@@ -55,7 +55,7 @@
   .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;font-size:12px;color:var(--text-2);font-weight:600;letter-spacing:-.01em}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(201,250,80,.14);animation:pulse 2.4s ease-in-out infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(201,250,80,.14)}50%{box-shadow:0 0 0 6px rgba(201,250,80,.06)}}
-  h1{font-size:clamp(30px,8.6vw,44px);line-height:1.24;letter-spacing:-.038em;font-weight:800;margin:20px 0 0}
+  h1{font-size:clamp(27px,7.1vw,44px);line-height:1.26;letter-spacing:-.038em;font-weight:800;margin:20px 0 0}
   h1 .hl{color:var(--accent)}
   h1 .q{color:var(--muted);font-weight:700}
   .hero p.lead{margin:16px 0 0;color:var(--text-2);font-size:15.5px;line-height:1.72;letter-spacing:-.015em}
@@ -125,7 +125,7 @@
     border:1px solid rgba(201,250,80,.32);overflow:hidden}
   .res-card .cap{font-size:12px;font-weight:700;color:#B9C9A0;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
   .res-card .cap svg{width:13px;height:13px;stroke:var(--accent)}
-  .res-amount{margin-top:8px;font-weight:800;letter-spacing:-.045em;line-height:1.16;font-size:clamp(26px,7.6vw,34px)}
+  .res-amount{margin-top:8px;font-weight:800;letter-spacing:-.045em;line-height:1.18;font-size:clamp(24px,7.4vw,34px)}
   .res-amount .small{font-size:.56em;font-weight:700;letter-spacing:-.02em;color:#CFE0B8}
   .res-amount .tilde{color:#8FA07A;font-weight:600;margin:0 5px;font-size:.8em}
   .res-meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
