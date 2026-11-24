@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 body{margin:0;background:#0b0c0e;display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:20px;font-family:system-ui,sans-serif}
-.ph{border:11px solid #23262c;border-radius:40px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6);background:#fff}
+.ph{border:11px solid #23262c;border-radius:40px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6);background:#08090B}
 .cap{color:#8a9098;font-size:12px;text-align:center;margin-top:8px}
 iframe{border:0;display:block;background:#08090B}
 </style></head>
@@ -13,12 +13,17 @@ iframe{border:0;display:block;background:#08090B}
 <script>
 (function(){
   var t = Date.now();
-  ["f1","f2"].forEach(function(id){
-    var el = document.getElementById(id);
-    el.width = el.dataset.w;
-    el.height = el.dataset.h;
-    el.src = "index.html?t=" + t;
-  });
+  function apply(){
+    var hash = location.hash || "";
+    ["f1","f2"].forEach(function(id){
+      var el = document.getElementById(id);
+      el.width = el.dataset.w;
+      el.height = el.dataset.h;
+      el.src = "index.html?t=" + t + hash;
+    });
+  }
+  apply();
+  window.addEventListener("hashchange", apply);
 })();
 </script>
 </body></html>
