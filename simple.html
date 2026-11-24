@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090B">
-<title>간편 상담신청 | 스페이스랩 · 30초면 끝납니다</title>
-<meta name="description" content="자세한 건 어려워도 괜찮습니다. 매장 종류·공사 종류·지역·연락처만 남기면 스페이스랩 대표가 바로 연락드립니다. 최소 300만 원부터, 사진 2~3장이면 당일 가견적.">
-<meta property="og:title" content="간편 상담신청 | 스페이스랩 · 30초면 끝납니다">
-<meta property="og:description" content="업종·지역·연락처만 남기면 바로 연락드립니다. 최소 300만 원 · 사진 2~3장이면 당일 가견적.">
+<title>간편 상담신청 | 스페이스랩 · 부분인테리어·소액공사 전문</title>
+<meta name="description" content="작은 수리라고 눈치 보지 마세요. 동네 업체에서 거절당한 조명·필름·목공·바닥 수리, 300만 원 소액부터 직발주 반장님이 진행합니다. 업종·지역·연락처만 남기면 30초 접수, 사진 2~3장이면 당일 가견적.">
+<meta property="og:title" content="부분인테리어 · 소액공사 전문 | 스페이스랩 간편 상담">
+<meta property="og:description" content="작은 수리라고 눈치 보지 마세요. 300만 원 소액부터 OK · 사진 2~3장이면 당일 가견적.">
 <meta property="og:image" content="assets/hero-salon.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090A0C'/%3E%3Cpath d='M18 44V20h9.5c5.2 0 8.5 2.9 8.5 7.4 0 3.2-1.6 5.5-4.3 6.6L37 44h-6.4l-4.3-8.6H24V44h-6zm6-13.2h3.1c2 0 3.2-1.1 3.2-2.9s-1.2-2.9-3.2-2.9H24v5.8z' fill='%23C9FA50'/%3E%3C/svg%3E">
@@ -64,6 +64,10 @@
   .banner .t{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);font-weight:800;text-transform:uppercase}
   .banner p{margin:7px 0 0;font-size:14.5px;line-height:1.62;color:#DDE7CE}
   .banner p b{color:#FFF;font-weight:800}
+  .banner ul.chk{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+  .banner ul.chk li{position:relative;padding-left:25px;font-size:15px;line-height:1.45;color:#E6F0D8;font-weight:700}
+  .banner ul.chk li b{color:#FFF;font-weight:800}
+  .banner ul.chk li::before{content:"✓";position:absolute;left:0;top:4px;width:17px;height:17px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:900;display:grid;place-items:center;line-height:1}
   .banner .pts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .banner .pts span{font-size:12px;font-weight:700;color:#D6E8B4;border:1px solid rgba(201,250,80,.26);background:rgba(201,250,80,.09);border-radius:999px;padding:4px 10px}
 
@@ -233,14 +237,18 @@
       <img src="assets/hero-salon.jpg" alt="" width="1100" height="733" fetchpriority="high">
     </div>
     <div class="wrap">
-      <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span>간편 상담 · 30초</span></div>
-      <h1><span class="hl">30초</span>면 끝납니다</h1>
-      <p class="lead">어려운 계산은 저희가 합니다.<br>매장 종류·공사 종류·지역·연락처만 남겨주세요.<br><b>대표가 직접 전화드립니다.</b></p>
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span>부분 인테리어 · 소액 공사 전문</span></div>
+      <h1>작은 수리라고<br><span class="hl">눈치 보지 마세요</span></h1>
+      <p class="lead"><b>300만 원 소액부터 OK.</b><br>동네 업체에서 거절당한 조명·필름·목공·바닥 수리,<br><b>사진 2~3장이면 당일 가견적</b> 드립니다.</p>
 
       <div class="banner">
-        <div class="t"><span aria-hidden="true">◆</span>스페이스랩 · 직발주 시공</div>
-        <p>부분 리모델링 <b>최소 300만 원</b>부터 · <b>사진 2~3장</b>이면 당일 가견적</p>
-        <div class="pts"><span>전화·카톡 상담</span><span>중간 마진 없음</span><span>회원가입 없이</span></div>
+        <div class="t"><span aria-hidden="true">◆</span>자영업자 사장님, 이 세 개만 보세요</div>
+        <ul class="chk">
+          <li>작은 공사라고 <b>불친절·거절 없음</b></li>
+          <li>장사 쉬지 않고 <b>부분·단기 시공</b></li>
+          <li>부르는 게 값인 <b>추가금 ZERO</b></li>
+        </ul>
+        <div class="pts"><span>300만 원부터</span><span>1공정 단품 시공</span><span>야간·휴일 시공</span></div>
       </div>
     </div>
     <div class="pstrip" aria-label="시공 사례와 장인 사진">
@@ -274,7 +282,7 @@
             <div class="step" id="stepScope">
               <div class="step-head"><span class="n" aria-hidden="true">2</span><div><b>어떤 공사를 생각하고 계세요?</b><small>정확하지 않아도 괜찮습니다</small></div></div>
               <div class="opts" role="radiogroup" aria-label="공사 종류">
-                <label class="wideopt"><input type="radio" name="scope" value="부분 리모델링(수리)"><span class="bx"><span class="rd" aria-hidden="true"></span><span class="tx"><b>부분 리모델링 (수리)</b><small>조명·필름·바닥·간판 등 필요한 것만</small></span></span></label>
+                <label class="wideopt"><input type="radio" name="scope" value="부분 리모델링(수리)"><span class="bx"><span class="rd" aria-hidden="true"></span><span class="tx"><b>부분·소액공사 (수리)</b><small>조명·필름·바닥·간판 등 필요한 것만 · 300만 원부터</small></span></span></label>
                 <label class="wideopt"><input type="radio" name="scope" value="전체 인테리어"><span class="bx"><span class="rd" aria-hidden="true"></span><span class="tx"><b>전체 인테리어</b><small>매장 전체를 새로</small></span></span></label>
                 <label class="wideopt"><input type="radio" name="scope" value="잘 모르겠음(상담 후 결정)"><span class="bx"><span class="rd" aria-hidden="true"></span><span class="tx"><b>잘 모르겠음</b><small>상담 후에 결정할래요</small></span></span></label>
               </div>

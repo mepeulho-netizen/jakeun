@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090B">
-<title>스페이스랩 | 상가 인테리어 상담신청 · 간편 / 디테일</title>
-<meta name="description" content="상가 부분 리모델링·인테리어 직발주 전문 스페이스랩. 30초 간편 상담신청과 평수·공정별 견적 계산기(디테일 상담), 편하신 방법으로 신청하세요. 최소 300만 원부터, 사진 2~3장이면 당일 가견적.">
-<meta property="og:title" content="스페이스랩 | 상가 인테리어 상담신청 · 간편 / 디테일">
-<meta property="og:description" content="30초 간편 상담 또는 1분 견적 계산기. 다점포 현직 대표 · 부분 리모델링 직발주.">
+<title>스페이스랩 | 부분인테리어 전문 · 소액공사 전문 (300만 원부터)</title>
+<meta name="description" content="남들이 돈 안 된다고 거절한 부분·소액공사, 저희는 환영합니다. 조명·필름·목공·바닥 1공정만도 직발주 반장님이 3일 만에. 소액공사 300만 원부터, 사진 2~3장이면 당일 가견적.">
+<meta property="og:title" content="부분인테리어 전문 · 소액공사 전문 | 스페이스랩">
+<meta property="og:description" content="돈 안 된다고 거절당한 조명·필름·목공·바닥, 300만 원부터 직발주 반장님이 3일 만에. 30초 간편 상담 / 1분 견적 계산기.">
 <meta property="og:image" content="assets/hero-blueprint.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090A0C'/%3E%3Cpath d='M18 44V20h9.5c5.2 0 8.5 2.9 8.5 7.4 0 3.2-1.6 5.5-4.3 6.6L37 44h-6.4l-4.3-8.6H24V44h-6zm6-13.2h3.1c2 0 3.2-1.1 3.2-2.9s-1.2-2.9-3.2-2.9H24v5.8z' fill='%23C9FA50'/%3E%3C/svg%3E">
@@ -82,6 +82,11 @@
   .choice.primary .cc-go{background:var(--accent);color:var(--accent-ink);box-shadow:0 14px 34px -16px rgba(201,250,80,.7)}
   .choice.secondary .cc-go{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.045)}
   .hero-note{margin:14px 0 0;text-align:center;font-size:11.5px;color:var(--muted)}
+
+  /* hook chips */
+  .hookchips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+  .hookchips li{font-size:11.5px;font-weight:800;letter-spacing:-.025em;color:#E1F1BE;border:1px solid rgba(201,250,80,.3);background:rgba(201,250,80,.1);border-radius:999px;padding:6px 11px;line-height:1.2}
+  .hookchips li.hot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
   /* trust strip */
   .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 0;padding:0;list-style:none}
@@ -184,18 +189,25 @@
       <img src="assets/hero-blueprint.jpg" alt="" width="1500" height="1000" fetchpriority="high">
     </div>
     <div class="wrap">
-      <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span>다점포 현직 대표 · 부분 리모델링 &amp; 상가 인테리어 직발주</span></div>
-      <h1>상가 인테리어,<br>편하신 방법으로<br><span class="hl">상담 신청</span>하세요</h1>
-      <p class="lead">아래 <b>두 가지 중 하나만</b> 눌러주시면 됩니다.<br>둘 다 <b>무료</b>이고, 어느 쪽이든 담당 대표가 직접 연락드립니다.</p>
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span>부분인테리어 전문 · 소액공사 전문 (300만 원부터)</span></div>
+      <h1>남들이 돈 안 된다고<br>거절한 <span class="hl">부분·소액공사</span>,<br>저희는 환영합니다</h1>
+      <p class="lead">큰돈 들이지 말고 <b>딱 필요한 곳만</b> 고치세요.<br>조명·필름·목공·바닥 <b>1공정만</b>도 직발주 반장님이 <b>3일 만에</b> 가게를 바꿔드립니다.</p>
+
+      <ul class="hookchips">
+        <li class="hot">부분인테리어 전문</li>
+        <li>소액공사 300만부터 OK</li>
+        <li>1공정 단품 시공</li>
+        <li>영업 중 야간·휴일 시공 가능</li>
+      </ul>
 
       <div class="choose" id="choice">
         <a class="choice primary" href="simple.html">
           <div class="cc-top">
             <span class="cc-num">01</span>
-            <span class="cc-badge">30초 컷 · 전화/카톡 상담</span>
+            <span class="cc-badge">소액공사 OK · 30초 컷</span>
           </div>
           <div class="cc-title"><span class="cc-emoji" aria-hidden="true">⚡</span>간편하게 상담신청</div>
-          <p class="cc-sub">자세한 건 어려워요!<br>업종·지역·연락처만 남기면 <b>바로 연락드릴게요.</b></p>
+          <p class="cc-sub">자세한 건 어려워요!<br>업종·지역·연락처만 남기면 <b>소액·부분공사도 바로 연락</b>드립니다.</p>
           <span class="cc-go">30초 만에 신청하기
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
@@ -204,11 +216,11 @@
         <a class="choice secondary" href="detail.html">
           <div class="cc-top">
             <span class="cc-num">02</span>
-            <span class="cc-badge">1분 견적 계산 · 공정 선택</span>
+            <span class="cc-badge">1공정 단품 견적 · 1분 계산</span>
           </div>
           <div class="cc-title"><span class="cc-emoji" aria-hidden="true">📐</span>디테일하게 상담신청</div>
-          <p class="cc-sub">평수·공정별 <b>예상 견적까지</b> 직접 계산하고<br>신청할래요.</p>
-          <span class="cc-go">견적 계산기 열기
+          <p class="cc-sub">조명만, 필름만 <b>1공정 단가까지</b><br>직접 계산하고 신청할래요.</p>
+          <span class="cc-go">부분·소액공사 견적 계산하기
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </a>
@@ -216,9 +228,9 @@
       <p class="hero-note">회원가입 없이 · 개인정보는 상담 목적으로만 사용</p>
 
       <ul class="strip">
-        <li><b>최소 300만 원</b><span>부분 리모델링부터</span></li>
-        <li><b>사진 2~3장</b><span>당일 가견적</span></li>
-        <li><b>직발주</b><span>중간 마진 없음</span></li>
+        <li><b>300만 원부터</b><span>소액공사 OK</span></li>
+        <li><b>1공정 단품</b><span>조명·필름·목공·바닥</span></li>
+        <li><b>3일 완성</b><span>직발주 반장 직시공</span></li>
       </ul>
     </div>
   </section>
@@ -292,7 +304,7 @@
       <div class="list-card reveal">
         <ul>
           <li><span class="k">01</span><span><b>현직 다점포 대표가 직접 검증</b>수백 건의 상가 시공에서 뽑아낸 공정별 표준 단가로 견적을 검토합니다.</span></li>
-          <li><span class="k">02</span><span><b>부분 리모델링 전문</b>일반 업체가 거절하는 작은 공사도, 필요한 공정만 골라 최소 300만 원부터 진행합니다.</span></li>
+          <li><span class="k">02</span><span><b>부분인테리어 · 소액공사 전문</b>일반 업체가 거절하는 작은 공사도 필요한 공정만 골라 300만 원부터 진행합니다. 1공정 단품 시공도 환영합니다.</span></li>
           <li><span class="k">03</span><span><b>사진 2~3장이면 당일 가견적</b>매장 전체 사진과 필요한 부분만 보내주시면 평수·공정 기준으로 당일 안내드립니다.</span></li>
         </ul>
       </div>
@@ -304,12 +316,12 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-meta"><span class="code">START</span><span>상담 신청</span><span class="sep"></span><span>FREE</span></div>
-        <h2>어느 쪽이 편하세요?</h2>
-        <p>두 가지 모두 무료입니다. 지금 고르시면 바로 시작합니다.</p>
+        <h2>작은 공사 하나부터,<br>지금 시작하세요</h2>
+        <p>두 가지 모두 무료입니다. 300만 원 소액공사도 그대로 상담받으세요.</p>
       </div>
       <div class="final reveal">
         <a class="btn btn-primary" href="simple.html">⚡ 간편하게 상담신청 (30초)</a>
-        <a class="btn btn-ghost" href="detail.html">📐 디테일하게 상담신청 (견적 계산기)</a>
+        <a class="btn btn-ghost" href="detail.html">📐 디테일하게 상담신청 (1공정 견적 계산기)</a>
       </div>
     </div>
   </section>
