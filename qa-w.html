@@ -16,6 +16,7 @@
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get("w"),10) || 390;
   var h = parseInt(q.get("h"),10) || 844;
+  var y = parseInt(q.get("y"),10) || 0;
   var raw = (location.hash || "#index.html").slice(1);
   var parts = raw.split("#");
   var page = parts[0] || "index.html";
@@ -24,8 +25,12 @@
   ph.style.width = w + "px";
   var f = document.getElementById("f");
   f.width = w; f.height = h;
+  f.onload = function(){
+    function jump(){ try { f.contentWindow.scrollTo(0, y); } catch(e){} }
+    jump(); setTimeout(jump, 400); setTimeout(jump, 1200);
+  };
   f.src = page + "?qa=" + Date.now() + anchor;
-  document.getElementById("lbl").textContent = w + " x " + h + " · " + page + anchor;
+  document.getElementById("lbl").textContent = w + " x " + h + " y=" + y + " · " + page + anchor;
 })();
 </script>
 </body></html>
