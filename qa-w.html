@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>QA · 440px 모바일 확인</title>
+<style>
+  body{margin:0;background:#0B0D11;color:#E6E9E4;font-family:"Malgun Gothic",sans-serif;padding:16px}
+  h1{font-size:18px;margin:0 0 12px}
+  .row{display:flex;gap:18px;align-items:flex-start}
+  .col{background:#15181E;border:1px solid #2A313B;border-radius:10px;padding:8px}
+  .cap{font-size:12px;color:#9AA2AC;margin:0 0 6px;font-family:monospace}
+  iframe{width:440px;height:940px;border:0;display:block;background:#08090B;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>스페이스랩 440px 모바일 확인 (iframe 440px)</h1>
+<div class="row">
+  <div class="col"><p class="cap">simple.html · 440px</p>
+    <iframe id="fSimple" src="simple.html?utm_source=facebook&utm_medium=cpc&utm_campaign=sl_2026q4_fb&fbclid=QA_TEST_FBCLID_001"></iframe></div>
+  <div class="col"><p class="cap">detail.html · 440px</p>
+    <iframe id="fDetail" src="detail.html?utm_source=facebook&utm_medium=cpc&utm_campaign=sl_2026q4_fb&fbclid=QA_TEST_FBCLID_001"></iframe></div>
+</div>
+</body>
+</html>
