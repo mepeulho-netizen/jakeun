@@ -101,21 +101,36 @@
   .opts.two{grid-template-columns:1fr 1fr}
   .bigopt{position:relative;display:block;cursor:pointer}
   .bigopt input{position:absolute;opacity:0;pointer-events:none}
-  .bigopt .bx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:88px;padding:12px 8px;border-radius:15px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);text-align:center;transition:border-color .16s,background .16s,transform .12s}
+  /* 선택 칩 — index.html 과 같은 3D 입체 슬래브 (윗면 하이라이트 + 두꺼운 아랫면 + 눌리는 클릭감) */
+  .bigopt .bx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:92px;padding:12px 8px;border-radius:15px;
+    border:1.5px solid #313C4B;border-bottom:5px solid #05080C;
+    background:linear-gradient(180deg,#1F2938 0%,#17202B 55%,#121924 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -2px 0 rgba(0,0,0,.28),0 12px 22px -16px rgba(0,0,0,.9);
+    text-align:center;transition:border-color .16s,background .16s,transform .1s ease,box-shadow .1s ease}
+  .bigopt:active .bx{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px -6px rgba(0,0,0,.85)}
   .bigopt .bx .ico{font-size:22px;line-height:1.1}
   .bigopt .bx b{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
   .bigopt .bx small{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.35}
-  .bigopt input:checked+.bx{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+  .bigopt input:checked+.bx{border-color:#8CB627;border-bottom-color:#6E8C10;
+    background:radial-gradient(120% 130% at 100% 0%,rgba(201,250,80,.18),transparent 62%),linear-gradient(180deg,#1D2713 0%,#151C10 55%,#10160B 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 0 rgba(0,0,0,.30),0 12px 24px -16px rgba(0,0,0,.9),0 0 22px -14px rgba(201,250,80,.55)}
   .bigopt input:checked+.bx b{color:var(--accent)}
   .bigopt input:checked+.bx::after{content:"✓";position:absolute;top:9px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:900;display:grid;place-items:center;line-height:1}
 
   .wideopt{position:relative;display:block;cursor:pointer}
   .wideopt input{position:absolute;opacity:0;pointer-events:none}
-  .wideopt .bx{display:flex;align-items:center;gap:11px;min-height:70px;padding:13px 15px;border-radius:15px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .16s,background .16s}
+  .wideopt .bx{display:flex;align-items:center;gap:11px;min-height:74px;padding:13px 15px;border-radius:15px;
+    border:1.5px solid #313C4B;border-bottom:5px solid #05080C;
+    background:linear-gradient(180deg,#1F2938 0%,#17202B 55%,#121924 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -2px 0 rgba(0,0,0,.28),0 12px 22px -16px rgba(0,0,0,.9);
+    transition:border-color .16s,background .16s,transform .1s ease,box-shadow .1s ease}
+  .wideopt:active .bx{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px -6px rgba(0,0,0,.85)}
   .wideopt .rd{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid #3D4652;transition:border-color .16s,background .16s}
   .wideopt .tx b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
   .wideopt .tx small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
-  .wideopt input:checked+.bx{border-color:var(--accent);background:var(--accent-soft)}
+  .wideopt input:checked+.bx{border-color:#8CB627;border-bottom-color:#6E8C10;
+    background:radial-gradient(120% 130% at 100% 0%,rgba(201,250,80,.18),transparent 62%),linear-gradient(180deg,#1D2713 0%,#151C10 55%,#10160B 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 0 rgba(0,0,0,.30),0 12px 24px -16px rgba(0,0,0,.9),0 0 22px -14px rgba(201,250,80,.55)}
   .wideopt input:checked+.bx .rd{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 45%,transparent 50%)}
   .wideopt input:checked+.bx .tx b{color:var(--accent)}
 
@@ -131,7 +146,11 @@
   .step.invalid .err{display:block}
   .step.invalid .inp{border-color:var(--warn)}
 
-  .consent{display:flex;gap:11px;align-items:flex-start;margin-top:24px;padding:15px;border-radius:15px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer}
+  .consent{display:flex;gap:11px;align-items:flex-start;margin-top:24px;padding:15px;border-radius:15px;
+    border:1.5px solid #313C4B;border-bottom:4px solid #05080C;
+    background:linear-gradient(180deg,#1A222D 0%,#131A24 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 20px -16px rgba(0,0,0,.9);cursor:pointer;transition:transform .1s ease,border-color .16s}
+  .consent:active{transform:translateY(2px)}
   .consent input{position:absolute;opacity:0;pointer-events:none}
   .consent .cb{flex:0 0 auto;width:24px;height:24px;border-radius:7px;border:2px solid #3D4652;display:grid;place-items:center;margin-top:0;transition:border-color .16s,background .16s}
   .consent .cb svg{width:13px;height:13px;stroke:var(--accent-ink);opacity:0;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -141,8 +160,12 @@
   .consent .txt b{color:var(--text)}
   .consent .txt button{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:700;font-size:13.5px;padding:0}
 
-  .submit{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:66px;margin-top:18px;border-radius:16px;background:var(--accent);color:var(--accent-ink);font-size:18.5px;font-weight:900;letter-spacing:-.03em;box-shadow:0 16px 38px -16px rgba(201,250,80,.65);transition:transform .14s}
-  .submit:active{transform:scale(.99)}
+  .submit{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:66px;margin-top:18px;border-radius:16px;
+    background:linear-gradient(180deg,#E6FF93 0%,#C9FA50 46%,#B0DE31 100%);color:var(--accent-ink);font-size:18.5px;font-weight:900;letter-spacing:-.03em;
+    border:1px solid #8FB81E;text-shadow:0 1px 0 rgba(255,255,255,.45);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.70),inset 0 -2px 0 rgba(88,118,0,.22),0 6px 0 #74960C,0 18px 30px -16px rgba(201,250,80,.55);
+    transition:transform .09s ease,box-shadow .09s ease}
+  .submit:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(88,118,0,.25),0 1px 0 #74960C,0 6px 12px -8px rgba(201,250,80,.4)}
   .submit[disabled]{opacity:.6}
   .spinner{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(10,13,5,.3);border-top-color:var(--accent-ink);animation:spin .7s linear infinite;display:none}
   .loading .spinner{display:block}
@@ -164,7 +187,12 @@
   .done p b{color:var(--text)}
   .receipt{margin:16px 0 0;border:1px dashed var(--line);border-radius:14px;padding:13px 15px;text-align:left;font-size:13.5px;color:var(--muted);display:grid;gap:5px;font-weight:600}
   .receipt b{color:var(--text-2);font-weight:800}
-  .done .btn-ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:12px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);font-size:15.5px;font-weight:800;color:var(--text)}
+  .done .btn-ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:12px;border-radius:14px;
+    border:1.5px solid #3B4757;border-bottom:5px solid #05080C;
+    background:linear-gradient(180deg,#232D3B 0%,#18202B 55%,#131A24 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.3),0 14px 24px -16px rgba(0,0,0,.9);
+    font-size:15.5px;font-weight:800;color:var(--text);transition:transform .1s ease,box-shadow .1s ease}
+  .done .btn-ghost:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px -8px rgba(0,0,0,.85)}
 
   /* trust section */
   section.block{padding:44px 0;border-top:1px solid var(--line-soft);margin-top:40px}
@@ -204,7 +232,12 @@
   .alt-switch{margin:26px 0 0;border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center;background:rgba(255,255,255,.025)}
   .alt-switch b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
   .alt-switch p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
-  .alt-switch a{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:14px;font-weight:800;color:var(--accent);border:1px solid rgba(201,250,80,.4);background:var(--accent-soft);border-radius:999px;padding:10px 16px}
+  .alt-switch a{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:14px;font-weight:800;color:var(--accent);
+    border:1px solid rgba(201,250,80,.45);border-bottom:4px solid #4E690B;
+    background:radial-gradient(120% 130% at 100% 0%,rgba(201,250,80,.2),transparent 62%),linear-gradient(180deg,#1D2713,#12180C);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 18px -14px rgba(201,250,80,.5);
+    border-radius:999px;padding:10px 16px;transition:transform .1s ease,box-shadow .1s ease}
+  .alt-switch a:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px -6px rgba(0,0,0,.7)}
 
   footer{padding:30px 0 20px;color:var(--muted);font-size:12px;line-height:1.85;border-top:1px solid var(--line-soft);margin-top:34px}
   footer .fbrand{display:flex;align-items:center;gap:8px;color:var(--text-2);font-weight:800;font-size:13px;margin-bottom:9px}
@@ -250,6 +283,53 @@
   .cc-more:active{transform:translateY(2px)}
   .cc-note{margin:11px 0 0;font-family:var(--mono);font-size:9px;line-height:1.7;letter-spacing:.02em;color:var(--dim);text-transform:uppercase}
 </style>
+<!-- ===== 유입 추적 · utm_source / utm_medium / utm_campaign / fbclid 자동 수집 =====
+     광고 랜딩 후 index → simple → detail 로 이동해도 값이 유지되도록 sessionStorage에 보관합니다. -->
+<script>
+(function(){
+  "use strict";
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "fbclid"];
+  var KEEP = "sl_attr";
+  var store = {};
+  try { store = JSON.parse(sessionStorage.getItem(KEEP) || "{}") || {}; } catch (e) { store = {}; }
+  try {
+    var sp = new URLSearchParams(location.search);
+    var hit = false;
+    for (var i = 0; i < KEYS.length; i++) {
+      var v = sp.get(KEYS[i]);
+      if (v) { store[KEYS[i]] = String(v).slice(0, 300); hit = true; }
+    }
+    if (hit) { try { sessionStorage.setItem(KEEP, JSON.stringify(store)); } catch (e) {} }
+  } catch (e) {}
+  window.SL_ATTR = {
+    utm_source: store.utm_source || "",
+    utm_medium: store.utm_medium || "",
+    utm_campaign: store.utm_campaign || "",
+    fbclid: store.fbclid || ""
+  };
+})();
+</script>
+
+<!-- ===== Meta Pixel · 픽셀 ID를 넣으면 자동 활성화 (비어 있으면 아무 것도 전송하지 않음) =====
+     사용법: 아래 따옴표 안에 픽셀 ID 15~16자리를 넣고 저장하면 PageView / Lead 가 발화됩니다. -->
+<script>
+const META_PIXEL_ID = ''; // 대표님 픽셀 ID 입력 시 자동 활성화
+(function(){
+  "use strict";
+  if (!META_PIXEL_ID) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+  (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', META_PIXEL_ID);
+  window.fbq('track', 'PageView');
+})();
+function slPixel(event, params){
+  if (!META_PIXEL_ID) return;
+  if (typeof window.fbq === 'function') window.fbq('track', event, params || {});
+}
+</script>
 </head>
 <body>
 
@@ -617,6 +697,10 @@
       name: $("#fName").value.trim(),
       phone: phone.value.trim(),
       memo: $("#fMemo").value.trim(),
+      utm_source: (window.SL_ATTR || {}).utm_source || "",
+      utm_medium: (window.SL_ATTR || {}).utm_medium || "",
+      utm_campaign: (window.SL_ATTR || {}).utm_campaign || "",
+      fbclid: (window.SL_ATTR || {}).fbclid || "",
       page: location.href,
       referrer: document.referrer || "",
       ua: navigator.userAgent
@@ -653,6 +737,7 @@
   });
 
   function showDone(id, industry, scope, payload){
+    if (typeof slPixel === "function") slPixel("Lead", { content_name: "간편상담", content_category: industry });
     $("#receipt").innerHTML =
       "<div><b>매장</b> " + industry + " · " + scope + "</div>" +
       "<div><b>지역</b> " + payload.region + "</div>" +

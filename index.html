@@ -242,6 +242,53 @@
     .craft p{font-size:11.5px}
   }
 </style>
+<!-- ===== 유입 추적 · utm_source / utm_medium / utm_campaign / fbclid 자동 수집 =====
+     광고 랜딩 후 index → simple → detail 로 이동해도 값이 유지되도록 sessionStorage에 보관합니다. -->
+<script>
+(function(){
+  "use strict";
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "fbclid"];
+  var KEEP = "sl_attr";
+  var store = {};
+  try { store = JSON.parse(sessionStorage.getItem(KEEP) || "{}") || {}; } catch (e) { store = {}; }
+  try {
+    var sp = new URLSearchParams(location.search);
+    var hit = false;
+    for (var i = 0; i < KEYS.length; i++) {
+      var v = sp.get(KEYS[i]);
+      if (v) { store[KEYS[i]] = String(v).slice(0, 300); hit = true; }
+    }
+    if (hit) { try { sessionStorage.setItem(KEEP, JSON.stringify(store)); } catch (e) {} }
+  } catch (e) {}
+  window.SL_ATTR = {
+    utm_source: store.utm_source || "",
+    utm_medium: store.utm_medium || "",
+    utm_campaign: store.utm_campaign || "",
+    fbclid: store.fbclid || ""
+  };
+})();
+</script>
+
+<!-- ===== Meta Pixel · 픽셀 ID를 넣으면 자동 활성화 (비어 있으면 아무 것도 전송하지 않음) =====
+     사용법: 아래 따옴표 안에 픽셀 ID 15~16자리를 넣고 저장하면 PageView / Lead 가 발화됩니다. -->
+<script>
+const META_PIXEL_ID = ''; // 대표님 픽셀 ID 입력 시 자동 활성화
+(function(){
+  "use strict";
+  if (!META_PIXEL_ID) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+  (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', META_PIXEL_ID);
+  window.fbq('track', 'PageView');
+})();
+function slPixel(event, params){
+  if (!META_PIXEL_ID) return;
+  if (typeof window.fbq === 'function') window.fbq('track', event, params || {});
+}
+</script>
 </head>
 <body>
 
