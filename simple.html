@@ -337,7 +337,8 @@ function slPixel(event, params){
      섹션 단위로만 클립 (레이아웃·여백은 그대로) */
   main > section, main > div, footer{overflow-x:clip}
   .sl-a{translate:0 0;scale:1}
-  .sl-a.reveal{transform:none;transition:none}
+  /* 원본의 세로 페이드(reveal) 대신 좌우 모션만 쓰므로, 숨김 상태 의존을 없앤다 */
+  .reveal{opacity:1;transform:none;transition:none}
   @media (prefers-reduced-motion:reduce){
     .sl-a{translate:none !important;scale:none !important;opacity:1 !important}
   }
