@@ -434,6 +434,22 @@
   .cc-more{display:block;width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);border-bottom-width:3px;border-bottom-color:#05080C;background:linear-gradient(180deg,#1B222C 0%,#121820 100%);color:var(--text-2);font-size:12.5px;font-weight:800;letter-spacing:-.02em}
   .cc-more:active{transform:translateY(2px)}
   .cc-note{margin:11px 0 0;font-family:var(--mono);font-size:9px;line-height:1.7;letter-spacing:.02em;color:var(--dim);text-transform:uppercase}
+
+  /* ══ 히어로 v2 · 소액인테리어 전문 + 300만원부터(레드 초대형) ══ */
+  .price-hook{margin:14px 0 0}
+  .ph-num{margin:0;font-size:clamp(58px,16.4vw,96px);font-weight:900;letter-spacing:-.04em;line-height:1;
+    color:#FF3B30;text-shadow:0 0 34px rgba(255,59,48,.34),0 3px 0 rgba(0,0,0,.32)}
+  .ph-num .u{display:inline-block;font-size:.46em;font-weight:900;letter-spacing:-.035em;vertical-align:.05em;margin-left:.14em}
+  .ph-cap{margin:7px 0 0;font-size:12px;font-weight:800;letter-spacing:-.02em;color:#FF9C93}
+  .ph-cap b{color:#FFD2CC;font-weight:900}
+  /* simple·detail 상단용 축소 레드 훅 */
+  .price-mini{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px}
+  .price-mini>b{font-size:clamp(38px,10.6vw,54px);font-weight:900;letter-spacing:-.058em;line-height:1;color:#FF3B30;
+    text-shadow:0 0 26px rgba(255,59,48,.36)}
+  .price-mini>b span{font-size:.5em;letter-spacing:-.04em;margin-left:2px;vertical-align:.08em}
+  .price-mini>em{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#FF9C93}
+  /* 후킹 문장 안 라임 강조 */
+  .lead b.hl{color:var(--accent);font-weight:900}
 </style>
 <!-- ===== 유입 추적 · utm_source / utm_medium / utm_campaign / fbclid 자동 수집 =====
      광고 랜딩 후 index → simple → detail 로 이동해도 값이 유지되도록 sessionStorage에 보관합니다. -->
@@ -517,18 +533,18 @@ function slPixel(event, params){
       <img src="assets/hero-blueprint.jpg" alt="" width="1500" height="1000" fetchpriority="high">
     </div>
     <div class="wrap">
-      <div class="kick" aria-label="부분공사 전문 · 소액공사 전문">
-        <b class="solid">부분공사 전문</b>
-        <b class="line">소액공사 전문</b>
+      <div class="kick" aria-label="소액인테리어 전문">
+        <b class="solid">소액인테리어 전문</b>
       </div>
+      <p class="price-mini"><b>300<span>만원부터</span></b><em>소액 부분 시공 · 1공정 단품까지</em></p>
       <p class="kick-tag"><span class="dot" aria-hidden="true"></span><span data-tagline-short>부분 인테리어 · 소액 공사 전문 직발주 계산기</span></p>
       <h1>같은 20평 상가,<br>왜 누구는 <span class="hl">3,500만 원</span>이고<br>누구는 <span class="hl">7,000만 원</span>일까요<span class="q">?</span></h1>
       <p class="lead"><b>1,500만 원 이하 소액·부분 리모델링</b>도 표준 단가를 그대로 공개합니다.<br>수백 건의 상가 시공에서 뽑아낸 <b>공정별 표준 단가</b>로 <b>거품 35%</b>를 걷어내고, 우리 매장의 적정 견적선을 1분 만에 확인하세요.</p>
 
       <div class="hero-part">
         <div class="tag"><i aria-hidden="true"></i>직발주 6대 공정 · 부분공사 전담</div>
-        <p>남들이 <b>돈 안 된다고 거절하는 부분·소액공사</b>, 저희는 환영합니다. 필요한 공정만 골라 <b>반장님 직발주로 3일 완성</b>합니다.</p>
-        <div class="pts"><span>300만 원부터</span><span>1공정 단품 시공</span><span>영업 중 야간·휴일 시공</span></div>
+        <p>소액 부분 시공만으로도 <b>전체 인테리어 한 것 같은 새 매장 컨디션</b>을 만들 수 있습니다. 남들이 돈 안 된다고 거절하는 부분·소액공사, 필요한 공정만 골라 <b>반장님 직발주로 3일 완성</b>합니다.</p>
+        <div class="pts"><span>3일 완성</span><span>1공정 단품 시공</span><span>영업 중 야간·휴일 시공</span></div>
       </div>
 
       <div class="hero-actions">
@@ -782,7 +798,7 @@ function slPixel(event, params){
       <div class="sec-head reveal">
         <div class="sec-meta"><span class="code">DWG-04</span><span>비교견적 신청</span><span class="sep"></span><span>DB</span></div>
         <h2>우리 매장 조건으로<br>3곳 비교견적을 받아보세요</h2>
-        <p>적정선을 알고 받는 견적과, 모르고 받는 견적은 금액이 다릅니다. <b style="color:var(--text-2)">부분 리모델링·소규모 수리도 최소 300만 원부터</b> 접수되며, 조건을 남겨주시면 검증된 시공 파트너의 비교견적을 정리해 드립니다.</p>
+        <p>적정선을 알고 받는 견적과, 모르고 받는 견적은 금액이 다릅니다. <b style="color:var(--text-2)">부분 리모델링·소규모 수리도 최소 300만원부터</b> 접수되며, 조건을 남겨주시면 검증된 시공 파트너의 비교견적을 정리해 드립니다.</p>
       </div>
 
       <div class="form-card reveal" id="formCard">
@@ -1432,7 +1448,7 @@ function slPixel(event, params){
 
   var AMP = 60;                   /* 최대 좌우 이동(px) */
   var DUR = 660;                  /* 한 번 들어오고 나가는 시간(ms) */
-  var SEL = [".hero .kick b",".hero h1",".hero .lead",".hero .hero-part",".hero .hero-actions .btn",".hero .hero-note",".hero .alt-link",".hero .trust li",".sec-head",".calc",".cases .cc",".cc-note",".team-line",".team .craft",".margin-table",".margin-note",".form-card",".list-card",".faq","footer .wrap"];
+  var SEL = [".hero .kick b",".hero .price-mini",".hero h1",".hero .lead",".hero .hero-part",".hero .hero-actions .btn",".hero .hero-note",".hero .alt-link",".hero .trust li",".sec-head",".calc",".cases .cc",".cc-note",".team-line",".team .craft",".margin-table",".margin-note",".form-card",".list-card",".faq","footer .wrap"];
 
   var items = [], seq = 0, seen = new WeakSet();
   var scrollRaf = 0, tweenRaf = 0;
