@@ -34,7 +34,6 @@
   input,textarea{font:inherit;color:inherit;font-family:inherit}
   .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
   .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-  .progress{position:fixed;left:0;top:0;height:2px;width:var(--progress,0%);background:var(--accent);z-index:70;transition:width .08s linear;box-shadow:0 0 14px rgba(201,250,80,.5)}
 
   /* top bar */
   .topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(8,9,11,.9);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line-soft)}
@@ -45,7 +44,7 @@
   .navlink{font-size:12px;font-weight:700;color:var(--text-2);border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 11px;white-space:nowrap}
 
   /* hero */
-  .hero{position:relative;overflow:hidden;padding:100px 0 0}
+  .hero{position:relative;overflow:hidden;padding:88px 0 0}
   .hero-media{position:absolute;inset:0;z-index:0}
   .hero-media img{width:100%;height:100%;object-fit:cover;opacity:.28;filter:grayscale(.15) contrast(1.05)}
   .hero-media::after{content:"";position:absolute;inset:0;background:
@@ -86,7 +85,7 @@
   .pcard span{position:absolute;inset:auto 0 0 0;padding:22px 11px 9px;font-size:11.5px;font-weight:700;color:#E7EAE5;background:linear-gradient(180deg,transparent,rgba(6,7,9,.92))}
 
   /* form */
-  .form-wrap{padding:38px 0 12px}
+  .form-wrap{padding:26px 0 10px}
   .form-card{background:linear-gradient(180deg,var(--surface),#0E1116);border:1px solid var(--line);border-radius:22px;padding:18px 16px 20px;box-shadow:0 26px 70px -50px #000}
   .fc-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
   .fc-head b{font-size:18px;font-weight:800;letter-spacing:-.03em}
@@ -196,7 +195,7 @@
   .done .btn-ghost:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px -8px rgba(0,0,0,.85)}
 
   /* trust section */
-  section.block{padding:78px 0;border-top:1px solid var(--line-soft);margin-top:58px}
+  section.block{padding:44px 0;border-top:1px solid var(--line-soft);margin-top:40px}
   .sec-meta{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
   .sec-meta .code{color:var(--accent);border:1px solid rgba(201,250,80,.3);background:var(--accent-soft);border-radius:4px;padding:2px 6px;letter-spacing:.08em}
   .sec-meta .sep{flex:1;height:1px;background:var(--line-soft)}
@@ -241,14 +240,6 @@
   .alt-switch a:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px -6px rgba(0,0,0,.7)}
 
   footer{padding:30px 0 20px;color:var(--muted);font-size:12px;line-height:1.85;border-top:1px solid var(--line-soft);margin-top:34px}
-
-  /* 스크롤 리빌 · index.html 과 같은 톤 */
-  .rise{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
-  .rise.in{opacity:1;transform:none}
-  @media (min-width:900px){
-    :root{--maxw:700px;--pad:24px}
-  }
-  @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
   footer .fbrand{display:flex;align-items:center;gap:8px;color:var(--text-2);font-weight:800;font-size:13px;margin-bottom:9px}
   footer .links{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
   footer .links a{color:var(--text-2);font-size:12px;text-decoration:underline;text-underline-offset:2px}
@@ -339,9 +330,21 @@ function slPixel(event, params){
   if (typeof window.fbq === 'function') window.fbq('track', event, params || {});
 }
 </script>
+
+<!-- ===== 스크롤 좌·우 슬라이드 액션 (원본 디자인 유지 · 모션만 추가) ===== -->
+<style>
+  /* 가로 넘침 0px 보장 — translate 로 움직이는 요소가 스크롤 영역을 넓히지 않도록
+     섹션 단위로만 클립 (레이아웃·여백은 그대로) */
+  main > section, main > div, footer{overflow-x:clip}
+  .sl-a{translate:0 0;scale:1}
+  .sl-a.reveal{transform:none;transition:none}
+  @media (prefers-reduced-motion:reduce){
+    .sl-a{translate:none !important;scale:none !important;opacity:1 !important}
+  }
+</style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
+
 <div class="topbar">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="작은공정 첫 화면">
@@ -761,33 +764,101 @@ function slPixel(event, params){
   var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
 })();
 </script>
+
+<!-- ===== 스크롤 좌·우 슬라이드 모션 =====
+     스크롤 위치에 따라 요소가 화면 양옆에서 들어오고, 반대쪽으로 빠져나갑니다.
+     레이아웃·색·여백은 원본 그대로이고 translate / scale / opacity 만 계산합니다. -->
 <script>
-/* 스크롤 진행선 + 섹션 리빌 (폼 로직과 무관) */
 (function(){
   "use strict";
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var root = document.documentElement, ticking = false;
-  function frame(){
-    ticking = false;
-    var sy = window.pageYOffset || 0;
-    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    root.style.setProperty("--progress", (Math.min(1, Math.max(0, sy / max)) * 100).toFixed(2) + "%");
+  if (window.__slSlide) return; window.__slSlide = 1;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if (mq && mq.matches) return;   /* 접근성: 모션 최소화 사용자는 정적 화면 */
+
+  var AMP = 60;                   /* 최대 좌우 이동(px) */
+  var SEL = [".hero .kick b",".hero h1",".hero .lead",".hero .banner",".form-card",".alt-switch",".block .sec-meta",".block h2.sec",".block .sec-p",".cases .cc",".cc-note",".team-line",".team .craft",".margin-table",".margin-note","footer .wrap"];
+
+  var items = [], sides = [], seq = 0, seen = new WeakSet(), raf = 0;
+  var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+
+  function scan(){
+    var i, list;
+    /* 분리된 노드 정리 (시공사례 필터 재렌더 등) */
+    var ni = [], ns = [];
+    for (i = 0; i < items.length; i++){
+      if (items[i].isConnected) { ni.push(items[i]); ns.push(sides[i]); }
+    }
+    items = ni; sides = ns;
+    for (var s = 0; s < SEL.length; s++){
+      list = document.querySelectorAll(SEL[s]);
+      for (i = 0; i < list.length; i++){
+        var el = list[i];
+        if (seen.has(el)) continue;
+        seen.add(el);
+        el.classList.add("sl-a");
+        items.push(el);
+        sides.push((seq++ % 2) ? 1 : -1);   /* 좌 ↔ 우 교차 */
+      }
+    }
   }
-  window.addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-  frame();
-  var els = Array.prototype.slice.call(document.querySelectorAll("section.block > .wrap"));
-  els.forEach(function(el){ el.classList.add("rise"); });
-  function show(el){ el.classList.add("in"); }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting || e.boundingClientRect.top < 0) { show(e.target); io.unobserve(e.target); } });
-    }, { threshold: 0.1, rootMargin: "0px 0px -8% 0px" });
-    els.forEach(function(el){ io.observe(el); });
-    setTimeout(function(){ els.forEach(function(el){ if (el.getBoundingClientRect().top < window.innerHeight * .95) show(el); }); }, 900);
-  } else {
-    els.forEach(show);
+
+  function paint(){
+    raf = 0;
+    var half = vh / 2;
+    var band = Math.min(Math.max(vh * 0.22, 180), 280);   /* 양옆에서 미리 들어오는 구간 */
+    for (var i = 0; i < items.length; i++){
+      var el = items[i];
+      if (!el.isConnected) continue;
+      var r = el.getBoundingClientRect();
+      var h = r.height || 1;
+      /* 첫 화면에 이미 있던 요소는 그대로 두고, 화면 밖으로 나간 뒤부터 모션 적용 */
+      if (!el.__slArm && (r.bottom < 0 || r.top > vh)) el.__slArm = 1;
+      if (r.bottom < -h || r.top > vh + h) continue;      /* 화면 밖은 건너뜀 */
+
+      var overlap = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (overlap < 0) overlap = 0;
+      var denom = h < vh * 0.9 ? h : vh * 0.9;
+      var p = 1 - (overlap / denom);                      /* 화면에 보이는 만큼 0 */
+
+      var dir, pe = 0;
+      if (r.top >= half){                                 /* 아래에서 진입 */
+        dir = 1;
+        if (el.__slArm) pe = (r.top - (vh - band)) / band;
+      } else {                                            /* 위로 이탈 */
+        dir = -1;
+        if (el.__slArm) pe = (band - r.bottom) / band;
+      }
+      if (pe > p) p = pe;
+
+      if (p < 0) p = 0; else if (p > 1) p = 1;
+      var e = p * p * (3 - 2 * p);                        /* smoothstep */
+      var x = sides[i] * AMP * e * dir;
+      el.style.translate = x.toFixed(2) + "px 0";
+      el.style.scale = (1 - 0.02 * e).toFixed(4);
+      el.style.opacity = (1 - 0.75 * e).toFixed(3);
+    }
   }
+
+  function schedule(){ if (!raf) raf = requestAnimationFrame(paint); }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", function(){
+    vh = window.innerHeight || vh; schedule();
+  }, { passive: true });
+
+  if (window.MutationObserver && document.body){
+    /* 시공사례 그리드가 스크립트로 새로 그려질 때 새 카드도 모션 대상에 포함 */
+    new MutationObserver(function(){ scan(); schedule(); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+
+  scan(); paint();
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ scan(); paint(); });
+  }
+  window.addEventListener("load", function(){ scan(); schedule(); });
 })();
 </script>
+
 </body>
 </html>

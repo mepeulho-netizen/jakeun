@@ -39,7 +39,6 @@
   .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-  .progress{position:fixed;left:0;top:0;height:2px;width:var(--progress,0%);background:var(--accent);z-index:70;transition:width .08s linear;box-shadow:0 0 14px rgba(201,250,80,.5)}
 
   /* ---------- blueprint textures ---------- */
   .grid-bg{
@@ -107,7 +106,7 @@
   .trust b{color:var(--text)}
 
   /* ---------- section shell ---------- */
-  section.block{padding:84px 0;border-bottom:1px solid var(--line-soft);position:relative}
+  section.block{padding:58px 0;border-bottom:1px solid var(--line-soft);position:relative}
   .sec-meta{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
   .sec-meta .code{color:var(--accent);border:1px solid rgba(201,250,80,.3);background:var(--accent-soft);border-radius:4px;padding:2px 6px;letter-spacing:.08em}
   .sec-meta .sep{flex:1;height:1px;background:var(--line-soft)}
@@ -405,7 +404,7 @@
   .alt-link a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
   @media (min-width:561px){
-    section.block{padding:104px 0}
+    section.block{padding:72px 0}
     .hero{padding-top:126px}
     .sticky-cta{display:none}
     footer{padding-bottom:56px}
@@ -483,9 +482,21 @@ function slPixel(event, params){
   if (typeof window.fbq === 'function') window.fbq('track', event, params || {});
 }
 </script>
+
+<!-- ===== 스크롤 좌·우 슬라이드 액션 (원본 디자인 유지 · 모션만 추가) ===== -->
+<style>
+  /* 가로 넘침 0px 보장 — translate 로 움직이는 요소가 스크롤 영역을 넓히지 않도록
+     섹션 단위로만 클립 (레이아웃·여백은 그대로) */
+  main > section, main > div, footer{overflow-x:clip}
+  .sl-a{translate:0 0;scale:1}
+  .sl-a.reveal{transform:none;transition:none}
+  @media (prefers-reduced-motion:reduce){
+    .sl-a{translate:none !important;scale:none !important;opacity:1 !important}
+  }
+</style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
+
 <div class="topbar solid" id="topbar">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="작은공정 첫 화면">
@@ -1408,20 +1419,101 @@ function slPixel(event, params){
   updateProcCount();
 })();
 </script>
+
+<!-- ===== 스크롤 좌·우 슬라이드 모션 =====
+     스크롤 위치에 따라 요소가 화면 양옆에서 들어오고, 반대쪽으로 빠져나갑니다.
+     레이아웃·색·여백은 원본 그대로이고 translate / scale / opacity 만 계산합니다. -->
 <script>
-/* 스크롤 진행선 (계산기 로직과 무관) */
 (function(){
   "use strict";
-  var root = document.documentElement, ticking = false;
-  function frame(){
-    ticking = false;
-    var sy = window.pageYOffset || 0;
-    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    root.style.setProperty("--progress", (Math.min(1, Math.max(0, sy / max)) * 100).toFixed(2) + "%");
+  if (window.__slSlide) return; window.__slSlide = 1;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if (mq && mq.matches) return;   /* 접근성: 모션 최소화 사용자는 정적 화면 */
+
+  var AMP = 60;                   /* 최대 좌우 이동(px) */
+  var SEL = [".hero .kick b",".hero h1",".hero .lead",".hero .hero-part",".hero .hero-actions .btn",".hero .hero-note",".hero .alt-link",".hero .trust li",".sec-head",".calc",".cases .cc",".cc-note",".team-line",".team .craft",".margin-table",".margin-note",".form-card",".list-card",".faq","footer .wrap"];
+
+  var items = [], sides = [], seq = 0, seen = new WeakSet(), raf = 0;
+  var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+
+  function scan(){
+    var i, list;
+    /* 분리된 노드 정리 (시공사례 필터 재렌더 등) */
+    var ni = [], ns = [];
+    for (i = 0; i < items.length; i++){
+      if (items[i].isConnected) { ni.push(items[i]); ns.push(sides[i]); }
+    }
+    items = ni; sides = ns;
+    for (var s = 0; s < SEL.length; s++){
+      list = document.querySelectorAll(SEL[s]);
+      for (i = 0; i < list.length; i++){
+        var el = list[i];
+        if (seen.has(el)) continue;
+        seen.add(el);
+        el.classList.add("sl-a");
+        items.push(el);
+        sides.push((seq++ % 2) ? 1 : -1);   /* 좌 ↔ 우 교차 */
+      }
+    }
   }
-  window.addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-  frame();
+
+  function paint(){
+    raf = 0;
+    var half = vh / 2;
+    var band = Math.min(Math.max(vh * 0.22, 180), 280);   /* 양옆에서 미리 들어오는 구간 */
+    for (var i = 0; i < items.length; i++){
+      var el = items[i];
+      if (!el.isConnected) continue;
+      var r = el.getBoundingClientRect();
+      var h = r.height || 1;
+      /* 첫 화면에 이미 있던 요소는 그대로 두고, 화면 밖으로 나간 뒤부터 모션 적용 */
+      if (!el.__slArm && (r.bottom < 0 || r.top > vh)) el.__slArm = 1;
+      if (r.bottom < -h || r.top > vh + h) continue;      /* 화면 밖은 건너뜀 */
+
+      var overlap = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (overlap < 0) overlap = 0;
+      var denom = h < vh * 0.9 ? h : vh * 0.9;
+      var p = 1 - (overlap / denom);                      /* 화면에 보이는 만큼 0 */
+
+      var dir, pe = 0;
+      if (r.top >= half){                                 /* 아래에서 진입 */
+        dir = 1;
+        if (el.__slArm) pe = (r.top - (vh - band)) / band;
+      } else {                                            /* 위로 이탈 */
+        dir = -1;
+        if (el.__slArm) pe = (band - r.bottom) / band;
+      }
+      if (pe > p) p = pe;
+
+      if (p < 0) p = 0; else if (p > 1) p = 1;
+      var e = p * p * (3 - 2 * p);                        /* smoothstep */
+      var x = sides[i] * AMP * e * dir;
+      el.style.translate = x.toFixed(2) + "px 0";
+      el.style.scale = (1 - 0.02 * e).toFixed(4);
+      el.style.opacity = (1 - 0.75 * e).toFixed(3);
+    }
+  }
+
+  function schedule(){ if (!raf) raf = requestAnimationFrame(paint); }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", function(){
+    vh = window.innerHeight || vh; schedule();
+  }, { passive: true });
+
+  if (window.MutationObserver && document.body){
+    /* 시공사례 그리드가 스크립트로 새로 그려질 때 새 카드도 모션 대상에 포함 */
+    new MutationObserver(function(){ scan(); schedule(); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+
+  scan(); paint();
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){ scan(); paint(); });
+  }
+  window.addEventListener("load", function(){ scan(); schedule(); });
 })();
 </script>
+
 </body>
 </html>
