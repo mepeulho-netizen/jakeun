@@ -39,6 +39,7 @@
   .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .progress{position:fixed;left:0;top:0;height:2px;width:var(--progress,0%);background:var(--accent);z-index:70;transition:width .08s linear;box-shadow:0 0 14px rgba(201,250,80,.5)}
 
   /* ---------- blueprint textures ---------- */
   .grid-bg{
@@ -106,7 +107,7 @@
   .trust b{color:var(--text)}
 
   /* ---------- section shell ---------- */
-  section.block{padding:58px 0;border-bottom:1px solid var(--line-soft);position:relative}
+  section.block{padding:84px 0;border-bottom:1px solid var(--line-soft);position:relative}
   .sec-meta{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
   .sec-meta .code{color:var(--accent);border:1px solid rgba(201,250,80,.3);background:var(--accent-soft);border-radius:4px;padding:2px 6px;letter-spacing:.08em}
   .sec-meta .sep{flex:1;height:1px;background:var(--line-soft)}
@@ -404,7 +405,7 @@
   .alt-link a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
   @media (min-width:561px){
-    section.block{padding:72px 0}
+    section.block{padding:104px 0}
     .hero{padding-top:126px}
     .sticky-cta{display:none}
     footer{padding-bottom:56px}
@@ -484,7 +485,7 @@ function slPixel(event, params){
 </script>
 </head>
 <body>
-
+<div class="progress" aria-hidden="true"></div>
 <div class="topbar solid" id="topbar">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="작은공정 첫 화면">
@@ -1405,6 +1406,21 @@ function slPixel(event, params){
   buildRuler();
   syncPyeong(20, null);
   updateProcCount();
+})();
+</script>
+<script>
+/* 스크롤 진행선 (계산기 로직과 무관) */
+(function(){
+  "use strict";
+  var root = document.documentElement, ticking = false;
+  function frame(){
+    ticking = false;
+    var sy = window.pageYOffset || 0;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    root.style.setProperty("--progress", (Math.min(1, Math.max(0, sy / max)) * 100).toFixed(2) + "%");
+  }
+  window.addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
 })();
 </script>
 </body>
