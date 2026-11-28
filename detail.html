@@ -488,7 +488,6 @@ function slPixel(event, params){
   /* 가로 넘침 0px 보장 — translate 로 움직이는 요소가 스크롤 영역을 넓히지 않도록
      섹션 단위로만 클립 (레이아웃·여백은 그대로) */
   main > section, main > div, footer{overflow-x:clip}
-  .sl-a{translate:0 0;scale:1}
   /* 원본의 세로 페이드(reveal) 대신 좌우 모션만 쓰므로, 숨김 상태 의존을 없앤다 */
   .reveal{opacity:1;transform:none;transition:none}
   @media (prefers-reduced-motion:reduce){
@@ -1422,8 +1421,8 @@ function slPixel(event, params){
 </script>
 
 <!-- ===== 스크롤 좌·우 슬라이드 모션 =====
-     스크롤 위치에 따라 요소가 화면 양옆에서 들어오고, 반대쪽으로 빠져나갑니다.
-     레이아웃·색·여백은 원본 그대로이고 translate / scale / opacity 만 계산합니다. -->
+     스크롤 위치에 따라 요소가 화면 양옆에서 들어오고, 화면을 벗어날 때 반대쪽으로 빠져나갑니다.
+     레이아웃·색·여백·간격은 원본 그대로이고 translate / scale / opacity 만 바꿉니다. -->
 <script>
 (function(){
   "use strict";
@@ -1432,19 +1431,17 @@ function slPixel(event, params){
   if (mq && mq.matches) return;   /* 접근성: 모션 최소화 사용자는 정적 화면 */
 
   var AMP = 60;                   /* 최대 좌우 이동(px) */
+  var DUR = 660;                  /* 한 번 들어오고 나가는 시간(ms) */
   var SEL = [".hero .kick b",".hero h1",".hero .lead",".hero .hero-part",".hero .hero-actions .btn",".hero .hero-note",".hero .alt-link",".hero .trust li",".sec-head",".calc",".cases .cc",".cc-note",".team-line",".team .craft",".margin-table",".margin-note",".form-card",".list-card",".faq","footer .wrap"];
 
-  var items = [], sides = [], seq = 0, seen = new WeakSet(), raf = 0;
+  var items = [], seq = 0, seen = new WeakSet();
+  var scrollRaf = 0, tweenRaf = 0;
   var vh = window.innerHeight || document.documentElement.clientHeight || 800;
 
   function scan(){
-    var i, list;
-    /* 분리된 노드 정리 (시공사례 필터 재렌더 등) */
-    var ni = [], ns = [];
-    for (i = 0; i < items.length; i++){
-      if (items[i].isConnected) { ni.push(items[i]); ns.push(sides[i]); }
-    }
-    items = ni; sides = ns;
+    var i, list, ni = [];
+    for (i = 0; i < items.length; i++) if (items[i].el.isConnected) ni.push(items[i]);
+    items = ni;
     for (var s = 0; s < SEL.length; s++){
       list = document.querySelectorAll(SEL[s]);
       for (i = 0; i < list.length; i++){
@@ -1452,67 +1449,84 @@ function slPixel(event, params){
         if (seen.has(el)) continue;
         seen.add(el);
         el.classList.add("sl-a");
-        items.push(el);
-        sides.push((seq++ % 2) ? 1 : -1);   /* 좌 ↔ 우 교차 */
+        items.push({ el: el, side: (seq++ % 2) ? 1 : -1, dir: 1, prog: null, from: 0, to: 0, t0: -1 });
       }
     }
   }
 
-  function paint(){
-    raf = 0;
-    var half = vh / 2;
-    var band = Math.min(Math.max(vh * 0.22, 180), 280);   /* 양옆에서 미리 들어오는 구간 */
+  function apply(it, p){
+    if (p <= 0.0005){                     /* 제자리: 원본과 똑같이 보이도록 스타일 제거 */
+      it.el.style.translate = ""; it.el.style.scale = ""; it.el.style.opacity = "";
+      return;
+    }
+    it.el.style.translate = (it.side * AMP * p * it.dir).toFixed(2) + "px 0";
+    it.el.style.scale = (1 - 0.02 * p).toFixed(4);
+    it.el.style.opacity = (1 - 0.75 * p).toFixed(3);
+  }
+
+  /* 목표 상태 판정: 0 = 제자리, 1 = 양옆으로 빠진 상태 */
+  function states(first){
+    var tin = first ? 0 : vh * 0.10;       /* 이만큼 안으로 들어오면 제자리 */
+    var tout = vh * 0.24;                  /* 이만큼 벗어나면 옆으로 나감 */
     for (var i = 0; i < items.length; i++){
-      var el = items[i];
-      if (!el.isConnected) continue;
-      var r = el.getBoundingClientRect();
-      var h = r.height || 1;
-      /* 첫 화면에 이미 있던 요소는 그대로 두고, 화면 밖으로 나간 뒤부터 모션 적용 */
-      if (!el.__slArm && (r.bottom < 0 || r.top > vh)) el.__slArm = 1;
-      if (r.bottom < -h || r.top > vh + h) continue;      /* 화면 밖은 건너뜀 */
-
-      var overlap = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-      if (overlap < 0) overlap = 0;
-      var denom = h < vh * 0.9 ? h : vh * 0.9;
-      var p = 1 - (overlap / denom);                      /* 화면에 보이는 만큼 0 */
-
-      var dir, pe = 0;
-      if (r.top >= half){                                 /* 아래에서 진입 */
-        dir = 1;
-        if (el.__slArm) pe = (r.top - (vh - band)) / band;
-      } else {                                            /* 위로 이탈 */
-        dir = -1;
-        if (el.__slArm) pe = (band - r.bottom) / band;
+      var it = items[i], r = it.el.getBoundingClientRect();
+      var want, dir;
+      if (r.top < vh - tin && r.bottom > tin){ want = 0; dir = it.dir; }        /* 화면 안 */
+      else if (r.top >= vh - tout){ want = 1; dir = 1; }                        /* 아래(진입 전) */
+      else { want = 1; dir = -1; }                                              /* 위(이탈) */
+      if (it.prog === null){                       /* 첫 측정: 애니메이션 없이 자리 지정 */
+        it.prog = want; it.to = want; it.dir = dir; apply(it, want);
+        continue;
       }
-      if (pe > p) p = pe;
-
-      if (p < 0) p = 0; else if (p > 1) p = 1;
-      var e = p * p * (3 - 2 * p);                        /* smoothstep */
-      var x = sides[i] * AMP * e * dir;
-      el.style.translate = x.toFixed(2) + "px 0";
-      el.style.scale = (1 - 0.02 * e).toFixed(4);
-      el.style.opacity = (1 - 0.75 * e).toFixed(3);
+      if (want !== it.to){
+        it.from = it.prog; it.to = want; it.dir = dir; it.t0 = -1;
+      } else if (want === 1){
+        it.dir = dir;                              /* 나가는 방향은 매번 갱신 */
+        if (it.prog === 1) apply(it, 1);
+      }
     }
   }
 
-  function schedule(){ if (!raf) raf = requestAnimationFrame(paint); }
+  function step(now){
+    tweenRaf = 0;
+    var busy = false;
+    for (var i = 0; i < items.length; i++){
+      var it = items[i];
+      if (it.prog === it.to) continue;
+      if (it.t0 < 0) it.t0 = now;
+      var t = (now - it.t0) / DUR;
+      if (t >= 1){ t = 1; } else { busy = true; }
+      var k = 1 - Math.pow(1 - t, 3);              /* easeOutCubic */
+      it.prog = it.from + (it.to - it.from) * k;
+      if (t >= 1) it.prog = it.to;
+      apply(it, it.prog);
+    }
+    if (busy) tweenRaf = requestAnimationFrame(step);
+  }
 
-  window.addEventListener("scroll", schedule, { passive: true });
+  function kick(){ if (!tweenRaf) tweenRaf = requestAnimationFrame(step); }
+
+  function onScroll(){
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(function(){ scrollRaf = 0; states(false); kick(); });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function(){
-    vh = window.innerHeight || vh; schedule();
+    vh = window.innerHeight || vh; states(true); kick();
   }, { passive: true });
 
   if (window.MutationObserver && document.body){
     /* 시공사례 그리드가 스크립트로 새로 그려질 때 새 카드도 모션 대상에 포함 */
-    new MutationObserver(function(){ scan(); schedule(); })
+    new MutationObserver(function(){ scan(); states(true); })
       .observe(document.body, { childList: true, subtree: true });
   }
 
-  scan(); paint();
+  scan(); states(true);
   if (document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", function(){ scan(); paint(); });
+    document.addEventListener("DOMContentLoaded", function(){ scan(); states(true); });
   }
-  window.addEventListener("load", function(){ scan(); schedule(); });
+  window.addEventListener("load", function(){ scan(); states(true); });
 })();
 </script>
 
