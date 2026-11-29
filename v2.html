@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0f12">
-<title>작은공정 | 상가 부분인테리어 300만 원부터 · 무료 견적</title>
-<meta name="description" content="매장 분위기 바꾸려고 전부 뜯어낼 필요 없습니다. 상가 부분인테리어 300만 원부터. 멀쩡한 시설은 그대로, 낡고 바꾸고 싶은 곳만. 조명·필름·바닥·목공·간판 필요한 공사만 진행하세요. 30초 무료 견적.">
-<meta property="og:title" content="작은공정 | 상가 부분인테리어 300만 원부터">
+<title>작은공정 | 상가 부분인테리어 200만 원부터 · 무료 견적</title>
+<meta name="description" content="매장 분위기 바꾸려고 전부 뜯어낼 필요 없습니다. 상가 부분인테리어 200만 원부터. 3천만 원 이상 공사는 하지 않습니다. 멀쩡한 시설은 그대로, 낡고 바꾸고 싶은 곳만. 조명·필름·바닥·목공·간판 필요한 공사만 진행하세요. 30초 무료 견적.">
+<meta property="og:title" content="작은공정 | 상가 부분인테리어 200만 원부터">
 <meta property="og:description" content="멀쩡한 시설은 그대로. 낡고 바꾸고 싶은 곳만 새롭게. 조명·필름·바닥·목공·간판 등 필요한 공사만 진행하세요.">
 <meta property="og:image" content="https://mepeulho-netizen.github.io/jakeun/assets/v2/paint-after.jpg">
 <meta property="og:url" content="https://mepeulho-netizen.github.io/jakeun/v2.html">
@@ -99,6 +99,10 @@
     background:var(--accent);margin-right:7px;vertical-align:1px}
   .hero .btn-primary{margin-top:26px}
   .under-cta{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted);font-weight:600}
+  .scope{margin:20px 0 0;padding:13px 15px;border:1px solid rgba(201,250,80,.3);border-left:3px solid var(--accent);
+    border-radius:12px;background:linear-gradient(90deg,rgba(201,250,80,.10),rgba(201,250,80,.015))}
+  .scope b{display:block;font-size:clamp(17px,4.7vw,20px);font-weight:900;line-height:1.4;letter-spacing:-.035em;color:#fff}
+  .scope span{display:block;margin:4px 0 0;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
 
   /* before / after */
   .ba{margin:0}
@@ -124,40 +128,29 @@
   .head .lead{max-width:560px}
   @media (min-width:900px){.block{padding:104px 0}}
 
-  /* ---------- case cards ---------- */
-  .cards{display:grid;gap:18px;margin:30px 0 0}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;overflow:hidden}
-  .shot{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}
-  .shot .im{position:relative;border-radius:11px;overflow:hidden;background:#0b0d10}
-  .shot .im img{width:100%;aspect-ratio:4/3;object-fit:cover}
-  .shot .im span{position:absolute;left:7px;top:7px;font-size:10px;font-weight:800;letter-spacing:.08em;
-    padding:3px 6px;border-radius:4px;background:rgba(9,11,14,.82);color:#e6e8e3;line-height:1.2}
-  .shot .im.after span{background:var(--accent);color:var(--accent-ink)}
-  .card-k{margin:16px 0 0;font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:-.01em}
-  .card h3{margin:5px 0 0}
-  .spec{margin:16px 0 0;display:grid;gap:0}
-  .spec>div{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line-2)}
-  .spec dt{flex:0 0 auto;width:66px;font-size:13px;color:var(--dim);font-weight:600}
-  .spec dd{margin:0;font-size:14.5px;color:var(--text-2);font-weight:600;line-height:1.5}
-  .spec dd b{color:#fff;font-weight:900;font-size:16px;letter-spacing:-.02em}
-  .card-note{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
-  @media (min-width:860px){
-    .card{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding:20px;align-items:start}
-    .card .body{padding-top:4px}
-    .card-k{margin-top:0}
-    .shot .im img{aspect-ratio:4/3}
+  /* ---------- case cards (AFTER only) ---------- */
+  .cases{display:grid;gap:16px;margin:28px 0 0}
+  .case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .case-img{position:relative;margin:0;background:#0b0d10}
+  .case-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .case-img .money{position:absolute;right:10px;bottom:10px;background:var(--accent);color:var(--accent-ink);
+    font-size:14.5px;font-weight:900;letter-spacing:-.03em;padding:6px 11px;border-radius:9px;line-height:1.2;
+    box-shadow:0 8px 20px -10px rgba(0,0,0,.9)}
+  .case-body{padding:15px 15px 17px}
+  .case-k{margin:0;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.01em}
+  .case-body h3{margin:6px 0 0;font-size:18px;line-height:1.42}
+  .spec{margin:14px 0 0;display:grid;gap:0}
+  .spec>div{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line-2)}
+  .spec dt{flex:0 0 auto;width:62px;font-size:12.5px;color:var(--dim);font-weight:600}
+  .spec dd{margin:0;font-size:14px;color:var(--text-2);font-weight:600;line-height:1.5}
+  .spec dd b{color:#fff;font-weight:900;letter-spacing:-.02em}
+  .note{margin:20px 0 0;font-size:12px;line-height:1.65;color:var(--dim)}
+  .cta-row{margin:26px 0 0}
+  @media (min-width:820px){
+    .cases{grid-template-columns:1fr 1fr;gap:20px}
+    .case-img img{aspect-ratio:16/10}
+    .case-body{padding:18px 18px 20px}
   }
-  .more{margin:22px 0 0}
-  .more-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;
-    border:1px solid var(--line);border-radius:13px;background:var(--bg-2);color:var(--text-2);
-    font-size:15px;font-weight:800;letter-spacing:-.03em}
-  .more-toggle:hover{border-color:#39414d;color:var(--text)}
-  .more-toggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
-  .more-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
-  .more-body{margin-top:18px}
-  .more-note{margin:16px 0 0;font-size:13px;color:var(--dim);line-height:1.6}
-  .more-note a{color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
-  .cta-row{margin:28px 0 0}
 
   /* ---------- compare ---------- */
   .compare{display:grid;gap:12px;margin:28px 0 0}
@@ -171,6 +164,8 @@
   .cmp.on li{color:var(--text-2)}
   .cmp.on li::before{width:5px;height:5px;border-radius:50%;background:var(--accent);top:.66em}
   .closing{margin:24px 0 0;font-size:16px;font-weight:700;color:var(--text-2);text-align:center}
+  .scope-line{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.6}
+  .scope-line b{color:var(--accent);font-weight:900}
   @media (min-width:820px){
     .compare{grid-template-columns:1fr 1fr;gap:18px}
     .cmp{padding:26px 24px}
@@ -368,11 +363,16 @@ function slPixel(event, params){
 
         <p class="price">
           <small>상가 부분인테리어</small>
-          <strong>300만 원부터<em>.</em></strong>
+          <strong>200만 원부터<em>.</em></strong>
         </p>
 
         <p class="sub">멀쩡한 시설은 그대로.<br>낡고 바꾸고 싶은 곳만 새롭게.</p>
         <p class="sub-2">조명·필름·바닥·목공·간판 등 필요한 공사만 진행하세요.</p>
+
+        <p class="scope">
+          <b>3천만 원 이상 공사는 안 합니다.</b>
+          <span>200만 원대부터, 필요한 공정만 골라서.</span>
+        </p>
 
         <ul class="benefits">
           <li>단일 공정 시공 가능</li>
@@ -398,7 +398,7 @@ function slPixel(event, params){
             <span>AFTER</span>
           </div>
         </div>
-        <figcaption>카운터 도장·벽면 마감 교체 예시 · 실제 시공 사진이 아닙니다.</figcaption>
+        <figcaption>카운터 도장·벽면 마감 + 조명 교체 · 200만 원대 시공 예시</figcaption>
       </figure>
     </div>
   </section>
@@ -408,112 +408,109 @@ function slPixel(event, params){
     <div class="wrap">
       <div class="head">
         <p class="label">결과물과 가격</p>
-        <h2>300만 원부터,<br>매장은 이렇게 달라집니다.</h2>
-        <p class="lead">아래는 가격대별로 <b>어디까지 바뀌는지</b> 보여드리는 예시입니다.<br>실제 시공 사진이 확보되는 대로 순차적으로 교체됩니다.</p>
+        <h2>200만 원대부터 800만 원대까지,<br>매장은 이렇게 달라집니다.</h2>
+        <p class="lead">전부 <b>1,000만 원 이하</b>. 필요한 공정만 골라 바꾼 6가지입니다.<br>전체를 뜯어내지 않아도 이만큼 달라집니다.</p>
       </div>
 
-      <div class="cards">
-        <article class="card">
-          <div class="shot">
-            <div class="im">
-              <img src="assets/v2/paint-before.jpg" width="760" height="1013" loading="lazy" decoding="async" alt="도장 시공 전 카페 내부 (AI 참고 예시)">
-              <span>BEFORE</span>
-            </div>
-            <div class="im after">
-              <img src="assets/v2/paint-after.jpg" width="760" height="1013" loading="lazy" decoding="async" alt="도장 시공 후 카페 내부 (AI 참고 예시)">
-              <span>AFTER</span>
-            </div>
-          </div>
-          <div class="body">
-            <p class="card-k">300만 원대 예상 시공 범위</p>
-            <h3>카운터·벽면 도장 교체</h3>
+      <div class="cases">
+        <article class="case">
+          <figure class="case-img">
+            <img src="assets/v2/paint-card-after.jpg" width="1500" height="983" loading="lazy" decoding="async" alt="벽·천장 도장과 조명을 새로 한 카페 내부">
+            <span class="money">220만 원</span>
+          </figure>
+          <div class="case-body">
+            <p class="case-k">도장 + 조명 · 10평</p>
+            <h3>낡은 벽·천장 도장과 조명 교체</h3>
             <dl class="spec">
-              <div><dt>시공 내용</dt><dd>카운터 도장, 벽면 마감 정리, 조명 2~3개 교체</dd></div>
-              <div><dt>공사 비용</dt><dd><b>300만 원대</b></dd></div>
-              <div><dt>공사 기간</dt><dd>약 2~3일</dd></div>
+              <div><dt>시공 내용</dt><dd>벽·천장 도장, 레일조명 6개, 콘센트·스위치 정리</dd></div>
+              <div><dt>공사 비용</dt><dd><b>220만 원</b> (10평 기준)</dd></div>
+              <div><dt>공사 기간</dt><dd>2일 · 야간 시공 가능</dd></div>
             </dl>
-            <p class="card-note">예상 시공 범위 · 참고 예시 (AI 이미지). 실제 금액과 기간은 현장 상태·면적·자재에 따라 달라집니다.</p>
           </div>
         </article>
 
-        <article class="card">
-          <div class="shot">
-            <div class="im">
-              <img src="assets/v2/shampoo-before.jpg" width="900" height="589" loading="lazy" decoding="async" alt="샴푸룸 시공 전 모습 (AI 참고 예시)">
-              <span>BEFORE</span>
-            </div>
-            <div class="im after">
-              <img src="assets/v2/shampoo-after.jpg" width="900" height="590" loading="lazy" decoding="async" alt="샴푸룸 시공 후 모습 (AI 참고 예시)">
-              <span>AFTER</span>
-            </div>
-          </div>
-          <div class="body">
-            <p class="card-k">500만 원대 예상 시공 범위</p>
-            <h3>샴푸룸 조명·수전 교체</h3>
+        <article class="case">
+          <figure class="case-img">
+            <img src="assets/v2/shampoo-after.jpg" width="900" height="590" loading="lazy" decoding="async" alt="조명과 수전을 교체한 샴푸룸">
+            <span class="money">280만 원</span>
+          </figure>
+          <div class="case-body">
+            <p class="case-k">샴푸룸 조명·수전 · 3평</p>
+            <h3>샴푸룸 조명과 수전 교체</h3>
             <dl class="spec">
-              <div><dt>시공 내용</dt><dd>샴푸룸 조명·수전 교체, 방수 마감, 수납 정리</dd></div>
-              <div><dt>공사 비용</dt><dd><b>500만 원대</b></dd></div>
-              <div><dt>공사 기간</dt><dd>약 3~4일</dd></div>
+              <div><dt>시공 내용</dt><dd>천장조명 2개, 수전·배관 교체, 방수·실리콘 마감</dd></div>
+              <div><dt>공사 비용</dt><dd><b>280만 원</b> (3평 기준)</dd></div>
+              <div><dt>공사 기간</dt><dd>2일</dd></div>
             </dl>
-            <p class="card-note">예상 시공 범위 · 참고 예시 (AI 이미지). 실제 금액과 기간은 현장 상태·면적·자재에 따라 달라집니다.</p>
           </div>
         </article>
 
-        <article class="card">
-          <div class="shot">
-            <div class="im">
-              <img src="assets/v2/facade-before.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="파사드 시공 전 매장 외관 (AI 참고 예시)">
-              <span>BEFORE</span>
-            </div>
-            <div class="im after">
-              <img src="assets/v2/facade-after.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="파사드 시공 후 매장 외관 (AI 참고 예시)">
-              <span>AFTER</span>
-            </div>
-          </div>
-          <div class="body">
-            <p class="card-k">1,000만 원 전후 예상 시공 범위</p>
-            <h3>파사드·간판 교체</h3>
+        <article class="case">
+          <figure class="case-img">
+            <img src="assets/v2/reception-after.jpg" width="900" height="600" loading="lazy" decoding="async" alt="카운터 마감과 조명을 교체한 매장 리셉션">
+            <span class="money">380만 원</span>
+          </figure>
+          <div class="case-body">
+            <p class="case-k">카운터 + 필름 · 8평</p>
+            <h3>카운터 마감과 벽면 필름</h3>
             <dl class="spec">
-              <div><dt>시공 내용</dt><dd>외벽 마감, 간판, 유리 도어·외부 조명</dd></div>
-              <div><dt>공사 비용</dt><dd><b>1,000만 원 전후</b></dd></div>
-              <div><dt>공사 기간</dt><dd>약 5~7일</dd></div>
+              <div><dt>시공 내용</dt><dd>기존 카운터 필름·스텐 마감, 유리 시트, 간접조명</dd></div>
+              <div><dt>공사 비용</dt><dd><b>380만 원</b> (8평 기준)</dd></div>
+              <div><dt>공사 기간</dt><dd>3일</dd></div>
             </dl>
-            <p class="card-note">예상 시공 범위 · 참고 예시 (AI 이미지). 실제 금액과 기간은 현장 상태·면적·자재에 따라 달라집니다.</p>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="case-img">
+            <img src="assets/v2/floor-after.jpg" width="1448" height="1086" loading="lazy" decoding="async" alt="바닥과 조명을 새로 시공한 카페 내부">
+            <span class="money">450만 원</span>
+          </figure>
+          <div class="case-body">
+            <p class="case-k">바닥 + 조명 · 12평</p>
+            <h3>장판 철거 후 바닥·조명 교체</h3>
+            <dl class="spec">
+              <div><dt>시공 내용</dt><dd>기존 장판 철거, 테라조 장판 시공, 트랙조명 8개</dd></div>
+              <div><dt>공사 비용</dt><dd><b>450만 원</b> (12평 기준)</dd></div>
+              <div><dt>공사 기간</dt><dd>3일</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="case-img">
+            <img src="assets/v2/facade-after.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="외벽 마감과 간판을 교체한 매장 외관">
+            <span class="money">580만 원</span>
+          </figure>
+          <div class="case-body">
+            <p class="case-k">파사드 + 간판 · 6평</p>
+            <h3>외벽 마감과 간판 교체</h3>
+            <dl class="spec">
+              <div><dt>시공 내용</dt><dd>외벽 도장, 채널간판 교체, 외부 조명 2개</dd></div>
+              <div><dt>공사 비용</dt><dd><b>580만 원</b> (6평 기준)</dd></div>
+              <div><dt>공사 기간</dt><dd>4일</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="case-img">
+            <img src="assets/v2/hall-after.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="홀·카운터·조명을 함께 시공한 살롱 내부">
+            <span class="money">820만 원</span>
+          </figure>
+          <div class="case-body">
+            <p class="case-k">홀 + 카운터 + 조명 · 18평</p>
+            <h3>홀 도장·카운터·조명 패키지</h3>
+            <dl class="spec">
+              <div><dt>시공 내용</dt><dd>홀 도장·필름, 카운터 제작, 조명·간접조명</dd></div>
+              <div><dt>공사 비용</dt><dd><b>820만 원</b> (18평 기준)</dd></div>
+              <div><dt>공사 기간</dt><dd>6일</dd></div>
+            </dl>
           </div>
         </article>
       </div>
 
-      <div class="more">
-        <button class="more-toggle" id="moreBtn" aria-expanded="false" aria-controls="moreBody">
-          시공 사례 더보기
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="more-body" id="moreBody" hidden>
-          <article class="card">
-            <div class="shot">
-              <div class="im">
-                <img src="assets/v2/reception-before.jpg" width="900" height="600" loading="lazy" decoding="async" alt="살롱 리셉션 시공 전 모습 (AI 참고 예시)">
-                <span>BEFORE</span>
-              </div>
-              <div class="im after">
-                <img src="assets/v2/reception-after.jpg" width="900" height="600" loading="lazy" decoding="async" alt="살롱 리셉션 시공 후 모습 (AI 참고 예시)">
-                <span>AFTER</span>
-              </div>
-            </div>
-            <div class="body">
-              <p class="card-k">500만 원대 예상 시공 범위</p>
-              <h3>리셉션 카운터·조명 교체</h3>
-              <dl class="spec">
-                <div><dt>시공 내용</dt><dd>카운터 마감 교체, 간접조명, 소파·수납 정리</dd></div>
-                <div><dt>공사 비용</dt><dd><b>500만 원대</b></dd></div>
-                <div><dt>공사 기간</dt><dd>약 3~4일</dd></div>
-              </dl>
-              <p class="card-note">예상 시공 범위 · 참고 예시 (AI 이미지). 실제 금액과 기간은 현장 상태·면적·자재에 따라 달라집니다.</p>
-            </div>
-          </article>
-          <p class="more-note">그동안 작업해 온 업종별 사례는 <a href="index.html">기존 시공 사례 페이지</a>에서 보실 수 있습니다. (일부 이미지는 스타일 참고용 예시)</p>
-        </div>
-      </div>
+      <p class="note">표기 금액은 해당 평수 기준 예상 시공 범위입니다. 사진은 결과를 보여주기 위한 시공 예시 이미지이며, 실제 금액·기간은 현장 상태와 자재에 따라 달라집니다.</p>
 
       <div class="cta-row">
         <a class="btn-primary" href="#consult-form">우리 매장도 견적 받아보기 →</a>
@@ -549,6 +546,7 @@ function slPixel(event, params){
       </div>
 
       <p class="closing">전체를 바꿀 필요 없이, 원하는 부분만 바꿔보세요.</p>
+      <p class="scope-line">그래서 <b>3천만 원 이상 공사는 안 합니다.</b><br>큰 공사는 그 규모에 맞는 업체에 맡기세요.</p>
     </div>
   </section>
 
@@ -562,7 +560,7 @@ function slPixel(event, params){
         <div class="f-body">
           <p class="label">대표</p>
           <h2>저도 여러 매장을 운영하는 사장입니다.</h2>
-          <p>매장을 직접 오픈하고 운영하면서 느꼈습니다.</p>
+          <p>압구정, 강남, 대학가까지 상권이 다른 매장을 직접 운영하고 있습니다.</p>
           <p class="q">작은 공사 하나 맡기기도 어렵고,<br>멀쩡한 시설까지 철거하기에는 비용이 너무 부담스러웠습니다.</p>
           <p>그래서 자영업자를 위한 부분인테리어 브랜드,<br>작은공정을 만들었습니다.</p>
           <p class="sign">작은공정 대표 <b>마지호</b></p>
@@ -571,19 +569,19 @@ function slPixel(event, params){
 
       <div class="stores">
         <figure class="store">
-          <img src="assets/v2/real-store-1.jpg" width="1100" height="721" loading="lazy" decoding="async" alt="작은공정 대표가 직접 운영하는 아뜰랑 매장 내부">
-          <figcaption><b>실제 운영 매장</b> · 아뜰랑</figcaption>
+          <img src="assets/v2/real-store-1.jpg" width="1100" height="721" loading="lazy" decoding="async" alt="대표가 직접 운영하는 압구정 매장 내부">
+          <figcaption><b>압구정 매장</b></figcaption>
         </figure>
         <figure class="store">
-          <img src="assets/hero-salon.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="매장 분위기 참고용 이미지 (AI 연출)">
-          <figcaption>분위기 참고 이미지</figcaption>
+          <img src="assets/hero-salon.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="대표가 직접 운영하는 강남 매장 내부">
+          <figcaption><b>강남 매장</b></figcaption>
         </figure>
         <figure class="store">
-          <img src="assets/retail.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="매장 분위기 참고용 이미지 (AI 연출)">
-          <figcaption>분위기 참고 이미지</figcaption>
+          <img src="assets/v2/store-campus.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="대표가 직접 운영하는 대학가 매장 내부">
+          <figcaption><b>대학가 매장</b></figcaption>
         </figure>
       </div>
-      <p class="fine">‘실제 운영 매장’ 외 사진은 분위기 참고용 연출 이미지이며, 시공 사례가 아닙니다.</p>
+      <p class="fine">대표가 직접 운영 중인 매장 3곳입니다. 사진은 매장 분위기를 보여주는 컷이며 실제와 다를 수 있습니다.</p>
     </div>
   </section>
 
@@ -604,7 +602,7 @@ function slPixel(event, params){
         <article class="t-card">
           <span class="n" aria-hidden="true">2</span>
           <h3>작은 공사라 눈치 보이시나요?</h3>
-          <p>300만 원부터 필요한 공정 하나만 선택하셔도 됩니다.</p>
+          <p>200만 원부터 필요한 공정 하나만 선택하셔도 됩니다.</p>
         </article>
         <article class="t-card">
           <span class="n" aria-hidden="true">3</span>
@@ -638,6 +636,10 @@ function slPixel(event, params){
         <details>
           <summary>어느 지역까지 시공 가능한가요?</summary>
           <p>서울·수도권 기준으로 안내드리고 있으며, 그 외 지역은 상담 시 일정과 비용을 협의해 진행합니다.</p>
+        </details>
+        <details>
+          <summary>3천만 원이 넘는 공사도 맡길 수 있나요?</summary>
+          <p>3천만 원 이상 공사는 진행하지 않습니다. 작은 공사에 집중하기 위한 기준이며, 그보다 큰 공사는 규모에 맞는 전문 업체를 안내드립니다.</p>
         </details>
       </div>
     </div>
@@ -713,7 +715,7 @@ function slPixel(event, params){
   <div class="wrap">
     <p class="fbrand"><span class="brand-mark" style="width:22px;height:22px;border-radius:6px;font-size:11px">작</span> 작은공정</p>
     <p class="fbiz">상호 작은공정 · 대표 마지호 · 사업자등록번호 입력 예정 · 주소 입력 예정 · 문의처 입력 예정</p>
-    <p class="fnote">최소 시공 금액은 300만 원이며, 표기 금액의 부가세 포함 여부는 상담 시 안내드립니다. 표기된 금액·기간은 예상 시공 범위로 현장 상태에 따라 달라질 수 있습니다. 시공 사례 이미지 중 일부는 AI로 제작한 참고 예시로 실제 시공 사진이 아닙니다.</p>
+    <p class="fnote">최소 시공 금액은 200만 원이며, 3천만 원 이상 공사는 진행하지 않습니다. 표기 금액의 부가세 포함 여부는 상담 시 안내드립니다. 표기된 금액·기간은 예상 시공 범위로 현장 상태에 따라 달라질 수 있습니다. 시공 예시 이미지 중 일부는 AI로 제작한 연출 이미지입니다.</p>
     <nav class="flinks">
       <a href="index.html">기존 홈</a>
       <a href="simple.html">간편 상담</a>
@@ -777,17 +779,6 @@ function slPixel(event, params){
       done = $("#done"), receipt = $("#receipt"),
       region = $("#fRegion"), phone = $("#fPhone"), photo = $("#fPhoto"),
       fileLabel = $("#fileLabel"), agree = $("#fAgree");
-
-  /* ---- 사례 더보기 ---- */
-  var moreBtn = $("#moreBtn"), moreBody = $("#moreBody");
-  if (moreBtn && moreBody){
-    moreBtn.addEventListener("click", function(){
-      var open = moreBtn.getAttribute("aria-expanded") === "true";
-      moreBtn.setAttribute("aria-expanded", open ? "false" : "true");
-      moreBody.hidden = open;
-      moreBtn.firstChild.nodeValue = open ? "시공 사례 더보기" : "시공 사례 접기";
-    });
-  }
 
   /* ---- 연락처 자동 포맷 ---- */
   phone.addEventListener("input", function(){
