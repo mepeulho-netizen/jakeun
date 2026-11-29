@@ -179,20 +179,35 @@
   .f-body .q{margin-top:18px;padding-left:14px;border-left:2px solid rgba(201,250,80,.45);color:var(--muted)}
   .sign{margin:22px 0 0;font-size:14px;font-weight:800;color:var(--text-2);letter-spacing:-.02em}
   .sign b{color:#fff;font-weight:900}
-  .stores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:34px 0 0}
-  .store{margin:0;position:relative;border-radius:var(--r-s);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-  .store:first-child{grid-column:1 / -1}
-  .store img{width:100%;aspect-ratio:16/10;object-fit:cover}
-  .store figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:11.5px;font-weight:700;
-    color:#e9ece6;background:linear-gradient(180deg,transparent,rgba(9,11,14,.9));letter-spacing:-.01em}
-  .store figcaption b{color:var(--accent);font-weight:900}
-  .fine{margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--dim)}
   @media (min-width:900px){
     .f-grid{grid-template-columns:.62fr 1fr;gap:48px}
     .f-photo{width:100%}
-    .stores{grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:44px;align-items:start}
-    .store:first-child{grid-column:auto}
-    .store img{aspect-ratio:1/1}
+  }
+
+  /* ---------- crew (공정 반장) ---------- */
+  .crew-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
+  .crew{margin:0;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);overflow:hidden}
+  .crew-ph{position:relative;margin:0;background:#0b0d10}
+  .crew-ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .crew-n{position:absolute;left:7px;top:7px;background:rgba(9,11,14,.82);color:var(--accent);
+    font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:3px 6px;border-radius:5px;line-height:1.2}
+  .crew-y{position:absolute;right:7px;top:7px;background:var(--accent);color:var(--accent-ink);
+    font-size:10.5px;font-weight:900;letter-spacing:-.01em;padding:3px 6px;border-radius:5px;line-height:1.2}
+  .crew-b{padding:10px 11px 12px}
+  .crew-k{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+  .crew-b h3{margin:4px 0 0;font-size:15px;line-height:1.35;letter-spacing:-.03em}
+  .crew-q{margin:8px 0 0;position:relative;padding:8px 10px;border-radius:9px;
+    background:rgba(201,250,80,.07);border:1px solid rgba(201,250,80,.18);
+    font-size:12.5px;line-height:1.5;color:var(--text-2);font-weight:600;letter-spacing:-.02em}
+  .crew-q::before{content:"";position:absolute;left:13px;top:-5px;width:8px;height:8px;
+    background:#181c16;border-left:1px solid rgba(201,250,80,.18);border-top:1px solid rgba(201,250,80,.18);transform:rotate(45deg)}
+  .crew-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--dim)}
+  @media (min-width:760px){
+    .crew-wrap{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+    .crew-b{padding:14px 15px 16px}
+    .crew-k{font-size:11px}
+    .crew-b h3{font-size:17px}
+    .crew-q{font-size:13.5px;padding:9px 11px}
   }
 
   /* ---------- trust cards ---------- */
@@ -560,28 +575,105 @@ function slPixel(event, params){
         <div class="f-body">
           <p class="label">대표</p>
           <h2>저도 여러 매장을 운영하는 사장입니다.</h2>
-          <p>압구정, 강남, 대학가까지 상권이 다른 매장을 직접 운영하고 있습니다.</p>
+          <p>압구정, 강남, 대학가 등 다수의 매장을 직접 운영하고 있습니다.</p>
           <p class="q">작은 공사 하나 맡기기도 어렵고,<br>멀쩡한 시설까지 철거하기에는 비용이 너무 부담스러웠습니다.</p>
           <p>그래서 자영업자를 위한 부분인테리어 브랜드,<br>작은공정을 만들었습니다.</p>
           <p class="sign">작은공정 대표 <b>마지호</b></p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="stores">
-        <figure class="store">
-          <img src="assets/v2/real-store-1.jpg" width="1100" height="721" loading="lazy" decoding="async" alt="대표가 직접 운영하는 압구정 매장 내부">
-          <figcaption><b>압구정 매장</b></figcaption>
-        </figure>
-        <figure class="store">
-          <img src="assets/hero-salon.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="대표가 직접 운영하는 강남 매장 내부">
-          <figcaption><b>강남 매장</b></figcaption>
-        </figure>
-        <figure class="store">
-          <img src="assets/v2/store-campus.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="대표가 직접 운영하는 대학가 매장 내부">
-          <figcaption><b>대학가 매장</b></figcaption>
-        </figure>
+  <!-- ============ SECTION 04-B · 시공 반장 ============ -->
+  <section class="block" id="crew">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">시공 반장</p>
+        <h2>지호 대표와 손발 맞추는<br>업력 30년 이상 6대 공정 반장님들</h2>
+        <p class="lead">필요한 공정만 골라 맡기면, <b>그 공정 베테랑 반장님이 현장에서 바로</b> 이야기합니다.</p>
       </div>
-      <p class="fine">대표가 직접 운영 중인 매장 3곳입니다. 사진은 매장 분위기를 보여주는 컷이며 실제와 다를 수 있습니다.</p>
+
+      <div class="crew-wrap">
+        <article class="crew">
+          <figure class="crew-ph">
+            <img src="assets/craft-wood.jpg" width="1000" height="666" loading="lazy" decoding="async" alt="원목 합판을 실측해 재단하는 목공 반장">
+            <span class="crew-n">01</span>
+            <span class="crew-y">업력 30년+</span>
+          </figure>
+          <div class="crew-b">
+            <p class="crew-k">목공 · CARPENTER</p>
+            <h3>목공 반장님</h3>
+            <p class="crew-q">가벽·집기장, 현장 보시고 바로 치수 잡아요</p>
+          </div>
+        </article>
+
+        <article class="crew">
+          <figure class="crew-ph">
+            <img src="assets/craft-electric.jpg" width="1000" height="666" loading="lazy" decoding="async" alt="상업공간 천장에 레일 조명과 배선을 시공하는 전기 반장">
+            <span class="crew-n">02</span>
+            <span class="crew-y">업력 30년+</span>
+          </figure>
+          <div class="crew-b">
+            <p class="crew-k">전기·조명 · ELECTRICIAN</p>
+            <h3>전기·조명 반장님</h3>
+            <p class="crew-q">야간 시공도 대표님 일정 맞춰 들어갑니다</p>
+          </div>
+        </article>
+
+        <article class="crew">
+          <figure class="crew-ph">
+            <img src="assets/craft-plumbing.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="상가 수전과 배관을 시공하는 설비 반장">
+            <span class="crew-n">03</span>
+            <span class="crew-y">업력 30년+</span>
+          </figure>
+          <div class="crew-b">
+            <p class="crew-k">설비·배관 · PLUMBER</p>
+            <h3>설비·배관 반장님</h3>
+            <p class="crew-q">수전만 바꾸면 되면 배관은 안 건드려요</p>
+          </div>
+        </article>
+
+        <article class="crew">
+          <figure class="crew-ph">
+            <img src="assets/craft-film.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="매장 카운터에 인테리어 필름을 부착하는 필름 반장">
+            <span class="crew-n">04</span>
+            <span class="crew-y">업력 30년+</span>
+          </figure>
+          <div class="crew-b">
+            <p class="crew-k">필름·도배 · FINISHER</p>
+            <h3>필름·도배 반장님</h3>
+            <p class="crew-q">카운터 뜯지 말고 필름으로 살리죠</p>
+          </div>
+        </article>
+
+        <article class="crew">
+          <figure class="crew-ph">
+            <img src="assets/craft-tile.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="상가 바닥 타일과 데코타일을 시공하는 타일 반장">
+            <span class="crew-n">05</span>
+            <span class="crew-y">업력 30년+</span>
+          </figure>
+          <div class="crew-b">
+            <p class="crew-k">타일·바닥 · TILER</p>
+            <h3>타일·바닥 반장님</h3>
+            <p class="crew-q">살릴 바닥은 살려서 비용 아껴드려요</p>
+          </div>
+        </article>
+
+        <article class="crew">
+          <figure class="crew-ph">
+            <img src="assets/craft-sign.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="매장 파사드에 금속 프레임과 간판을 설치하는 간판 반장">
+            <span class="crew-n">06</span>
+            <span class="crew-y">업력 30년+</span>
+          </figure>
+          <div class="crew-b">
+            <p class="crew-k">간판·금속 · METALWORK</p>
+            <h3>간판·금속 반장님</h3>
+            <p class="crew-q">간판 프레임 재활용, 현장에서 정해요</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="crew-note">공정별 시공 사진은 분위기를 보여주는 예시 이미지입니다.</p>
     </div>
   </section>
 
