@@ -257,6 +257,32 @@
   .price-mini>em{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#FF9C93}
   /* 후킹 문장 안 라임 강조 */
   .lead b.hl{color:var(--accent);font-weight:900}
+
+  /* ══ 지호 대표 한마디 (인스타 프로필 연동) ══ */
+  section.block.founder-sec{padding:2px 0 40px;border-top:0}
+  .founder{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:18px;
+    border:1px solid rgba(201,250,80,.24);
+    background:radial-gradient(130% 140% at 0% 0%,rgba(201,250,80,.11),transparent 62%),linear-gradient(180deg,#151B22 0%,#0E1217 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 36px -24px rgba(0,0,0,.95)}
+  .f-photo{flex:0 0 auto;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#F7F2E8;
+    border:2px solid rgba(201,250,80,.55);box-shadow:0 0 0 4px rgba(201,250,80,.09),0 10px 20px -10px rgba(0,0,0,.9)}
+  .f-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+  .f-body{flex:1 1 auto;min-width:0}
+  .f-role{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.09em;color:#C3D2A6;text-transform:uppercase}
+  .f-role b{color:var(--accent);font-weight:800;font-size:10.5px;letter-spacing:.02em}
+  .f-quote{margin:6px 0 0;font-size:14.5px;font-weight:700;line-height:1.62;letter-spacing:-.032em;color:var(--text)}
+
+  /* ══ 무료 손스케치 예시 ══ */
+  .sec-head h2 .hl{color:var(--accent)}
+  .sketch-wrap{position:relative;margin:16px 0 0;border-radius:16px;overflow:hidden;border:1px solid #343B45;background:#F7F4EB;
+    box-shadow:0 28px 50px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.8)}
+  .sketch-wrap img{display:block;width:100%;height:auto}
+  .sketch-tag{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);
+    font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);
+    padding:4px 8px;border-radius:6px;line-height:1.3;box-shadow:0 8px 16px -8px rgba(0,0,0,.55)}
+  .sketch-cap{margin:10px 0 0;font-family:var(--mono);font-size:10px;line-height:1.7;letter-spacing:.03em;color:#8B939D;text-transform:uppercase}
+  .sketch-cta{margin-top:16px}
+  .sketch-note{margin:10px 0 0;font-size:11px;line-height:1.65;letter-spacing:-.015em;color:#8B939D}
 </style>
 <!-- ===== 유입 추적 · utm_source / utm_medium / utm_campaign / fbclid 자동 수집 =====
      광고 랜딩 후 index → simple → detail 로 이동해도 값이 유지되도록 sessionStorage에 보관합니다. -->
@@ -397,6 +423,43 @@ function slPixel(event, params){
         <li><b>1공정 단품</b><span>조명·필름·목공·바닥</span></li>
         <li><b>야간·휴일</b><span>영업 중에도 시공</span></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ============ 지호 대표 한마디 (인스타 프로필 연동) ============ -->
+  <section class="block founder-sec">
+    <div class="wrap">
+      <div class="founder">
+        <div class="f-photo">
+          <img src="assets/jiho-profile.jpg" alt="작은공정 지호 대표 프로필 사진" width="320" height="320" loading="lazy" decoding="async">
+        </div>
+        <div class="f-body">
+          <span class="f-role">작은공정 · <b>지호 대표</b></span>
+          <p class="f-quote">“매장 여러 개 직접 오픈하면서 쪼개진 부분공사 맡길 데 없어 답답해서 직접 만들었습니다.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 무료 손스케치 예시 ============ -->
+  <section class="block grid-bg">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-meta"><span class="code">SKETCH</span><span>무료 손스케치</span><span class="sep"></span><span>FREE</span></div>
+        <h2>비싼 3D 투시도 없이,<br>손스케치 <span class="hl">무료</span>로 방향부터</h2>
+        <p>간편 상담만 넣으셔도 <b>이런 방향 손스케치·배치도</b>부터 함께 잡아드립니다.</p>
+      </div>
+
+      <figure class="sketch-wrap reveal">
+        <span class="sketch-tag">상담 단계 손스케치 예시</span>
+        <img src="assets/sketch-sample.jpg" alt="카운터 바·간접조명을 정리한 카페 상가 인테리어 손스케치 — 투시도, 평면 배치도, 입면 스케치" width="1200" height="800" loading="lazy" decoding="async">
+      </figure>
+      <p class="sketch-cap">예시 · 10평 카페 / 투시도 + 배치도 + 입면</p>
+
+      <a class="btn btn-primary sketch-cta" href="simple.html">30초 간편 상담 신청하고 손스케치 받기
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="sketch-note">※ 상담 단계 손스케치·배치도는 무료입니다. 3D 투시도·실시도면이 필요한 경우에만 계약 후 별도 협의합니다.</p>
     </div>
   </section>
 
@@ -553,7 +616,7 @@ function slPixel(event, params){
 
   var AMP = 60;                   /* 최대 좌우 이동(px) */
   var DUR = 660;                  /* 한 번 들어오고 나가는 시간(ms) */
-  var SEL = [".hero .kick b",".hero .price-hook",".hero h1",".hero .lead",".hero .seoul5",".hero .hookchips",".hero .choice",".hero .hero-note",".hero .strip li",".sec-head",".cases .cc",".cc-note",".team-line",".team .craft",".margin-table",".margin-note",".list-card",".final .btn","footer .wrap"];
+  var SEL = [".hero .kick b",".hero .price-hook",".hero h1",".hero .lead",".hero .seoul5",".hero .hookchips",".hero .choice",".hero .hero-note",".hero .strip li",".sec-head",".cases .cc",".cc-note",".team-line",".team .craft",".margin-table",".margin-note",".list-card",".final .btn",".founder",".sketch-wrap",".sketch-cap",".sketch-cta","footer .wrap"];
 
   var items = [], seq = 0, seen = new WeakSet();
   var scrollRaf = 0, tweenRaf = 0;
