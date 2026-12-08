@@ -146,6 +146,30 @@
     *{transition:none!important}
   }
 </style>
+<script>
+const META_PIXEL_ID = '1201980518837817';
+(function(){
+  "use strict";
+  if (!META_PIXEL_ID) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+  (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', META_PIXEL_ID);
+  window.fbq('track', 'PageView');
+})();
+function slPixel(event, params){
+  if (!META_PIXEL_ID) return;
+  if (typeof window.fbq === 'function') window.fbq('track', event, params || {});
+}
+// 오픈채팅(open.kakao.com) 클릭 > Contact
+document.addEventListener('click', function(e){
+  var t = e.target;
+  var a = (t && t.closest) ? t.closest('a[href*="open.kakao.com"]') : null;
+  if (a) slPixel('Contact', { content_name: '오픈채팅 상담' });
+}, true);
+</script>
 </head>
 <body>
 <main class="page">
